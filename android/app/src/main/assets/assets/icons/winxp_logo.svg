@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <filter id="xp-shadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="60%" stop-color="#ee1111"/>
+      <stop offset="100%" stop-color="#aa0000"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8ce600"/>
+      <stop offset="60%" stop-color="#60b800"/>
+      <stop offset="100%" stop-color="#3c7e00"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3fa9f5"/>
+      <stop offset="60%" stop-color="#0066cc"/>
+      <stop offset="100%" stop-color="#003388"/>
+    </linearGradient>
+    <linearGradient id="yellowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff04d"/>
+      <stop offset="60%" stop-color="#ffb800"/>
+      <stop offset="100%" stop-color="#d47a00"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#xp-shadow)">
+    <!-- Red tile (top-left) -->
+    <path d="M 16 22 C 28 14, 40 28, 48 24 C 47 38, 45 49, 44 51 C 36 53, 24 41, 14 47 Z" fill="url(#redGrad)"/>
+    <!-- Green tile (top-right) -->
+    <path d="M 54 23 C 65 26, 76 17, 86 21 C 84 37, 82 48, 80 50 C 70 47, 60 55, 51 51 Z" fill="url(#greenGrad)"/>
+    <!-- Blue tile (bottom-left) -->
+    <path d="M 13 54 C 23 49, 35 60, 43 57 C 42 69, 41 80, 39 83 C 31 84, 19 74, 11 81 Z" fill="url(#blueGrad)"/>
+    <!-- Yellow tile (bottom-right) -->
+    <path d="M 50 56 C 59 60, 71 52, 79 55 C 77 71, 75 82, 73 84 C 64 81, 55 90, 47 85 Z" fill="url(#yellowGrad)"/>
+  </g>
+</svg>

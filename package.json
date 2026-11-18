@@ -1,0 +1,36 @@
+{
+  "name": "qr-generator-winxp",
+  "version": "1.0.0",
+  "description": "Customizable QR Code Generator with Windows XP Luna UI/UX, Center Logo support, and cross-platform EXE/APK builds.",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py",
+    "serve": "python -m http.server 8000 --directory web",
+    "build:exe": "pyinstaller --noconfirm --onefile --windowed --icon \"app.ico\" --add-data \"web;web\" --name \"QR-Generator-WinXP\" app.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rxoaman/qr-generator.git"
+  },
+  "keywords": [
+    "qr-code",
+    "windows-xp",
+    "qr-generator",
+    "retro-ui",
+    "luna-theme",
+    "pyinstaller",
+    "android",
+    "apk",
+    "exe"
+  ],
+  "author": "rxoaman",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/rxoaman/qr-generator/issues"
+  },
+  "homepage": "https://github.com/rxoaman/qr-generator#readme",
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qr-code-styling": "^1.9.2"
+  }
+}

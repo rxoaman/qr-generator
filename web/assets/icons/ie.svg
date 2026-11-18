@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="ieGrad" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#4dc3ff"/>
+      <stop offset="50%" stop-color="#0072ce"/>
+      <stop offset="100%" stop-color="#003580"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff880"/>
+      <stop offset="40%" stop-color="#fdb813"/>
+      <stop offset="100%" stop-color="#c97100"/>
+    </linearGradient>
+  </defs>
+  <!-- IE 'e' body -->
+  <path d="M 52 14 C 28 14, 14 30, 14 54 C 14 78, 30 90, 54 90 C 70 90, 80 82, 85 70 L 68 64 C 64 71, 58 75, 52 75 C 38 75, 30 65, 30 52 L 88 52 C 89 50, 89 46, 89 42 C 89 25, 74 14, 52 14 Z M 31 41 C 33 30, 41 24, 51 24 C 61 24, 69 30, 71 41 Z" fill="url(#ieGrad)"/>
+  <!-- Orbiting gold ring -->
+  <path d="M 10 32 C 22 12, 60 8, 92 24 C 95 25, 96 28, 93 30 C 80 40, 50 36, 26 44 C 12 49, 4 41, 10 32 Z" fill="url(#ringGrad)" opacity="0.95"/>
+  <path d="M 8 72 C 16 88, 48 94, 86 78 C 89 77, 91 74, 88 72 C 72 63, 44 68, 22 62 C 10 59, 4 64, 8 72 Z" fill="url(#ringGrad)" opacity="0.95"/>
+</svg>

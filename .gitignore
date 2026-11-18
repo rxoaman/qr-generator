@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+dist/
+build/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Node / Web
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/*/build/
+android/build/
+android/captures/
+.externalNativeBuild
+.cxx/
+*.apk
+*.aab
+
+# OS & Logs
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

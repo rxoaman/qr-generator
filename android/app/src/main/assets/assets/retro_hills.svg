@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b63c7"/>
+      <stop offset="45%" stop-color="#3b88e8"/>
+      <stop offset="70%" stop-color="#7ebbf5"/>
+      <stop offset="100%" stop-color="#cae8fd"/>
+    </linearGradient>
+    <linearGradient id="hillGrad1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5fa824"/>
+      <stop offset="50%" stop-color="#478a16"/>
+      <stop offset="100%" stop-color="#2d640b"/>
+    </linearGradient>
+    <linearGradient id="hillGrad2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#73c72b"/>
+      <stop offset="60%" stop-color="#559e19"/>
+      <stop offset="100%" stop-color="#346c0a"/>
+    </linearGradient>
+    <linearGradient id="hillGrad3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ce034"/>
+      <stop offset="40%" stop-color="#69b820"/>
+      <stop offset="100%" stop-color="#417c10"/>
+    </linearGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+  <!-- Clouds -->
+  <g fill="#ffffff" opacity="0.85">
+    <ellipse cx="420" cy="310" rx="140" ry="40"/>
+    <ellipse cx="490" cy="290" rx="90" ry="50"/>
+    <ellipse cx="360" cy="315" rx="80" ry="35"/>
+    <ellipse cx="1200" cy="240" rx="200" ry="45"/>
+    <ellipse cx="1310" cy="220" rx="120" ry="55"/>
+    <ellipse cx="1110" cy="245" rx="110" ry="40"/>
+    <ellipse cx="1580" cy="360" rx="160" ry="35"/>
+  </g>
+  <!-- Far Hill -->
+  <path d="M 0 680 Q 500 520, 1100 620 T 1920 580 L 1920 1080 L 0 1080 Z" fill="url(#hillGrad1)"/>
+  <!-- Mid Hill -->
+  <path d="M 0 740 Q 640 590, 1280 720 T 1920 660 L 1920 1080 L 0 1080 Z" fill="url(#hillGrad2)"/>
+  <!-- Foreground Hill -->
+  <path d="M 0 830 Q 720 640, 1440 810 T 1920 730 L 1920 1080 L 0 1080 Z" fill="url(#hillGrad3)"/>
+</svg>

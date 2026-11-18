@@ -1,0 +1,6 @@
+<resources>
+    <color name="primary">#0055EA</color>
+    <color name="primary_dark">#003BBB</color>
+    <color name="accent">#4295FA</color>
+    <color name="window_background">#ECE9D8</color>
+</resources>
