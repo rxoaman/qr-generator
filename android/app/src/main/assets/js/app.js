@@ -1,7 +1,7 @@
 /**
  * Windows XP QR Code Generator - Main Controller
  * Fully client-side, offline-capable, customizable QR generator
- * Default Logo: voyager.png
+ * Default Logo: voyager.png (Base64 Data URI for 100% Android WebView compatibility)
  */
 
 (function () {
@@ -81,7 +81,8 @@
     }
   };
 
-  const DEFAULT_LOGO = 'assets/voyager.png';
+  // Base64 Data URI ensures instant synchronous rendering on Android WebView with no file-protocol restrictions
+  const DEFAULT_LOGO = window.VOYAGER_LOGO_DATA_URI || 'assets/voyager.png';
 
   // --- App State ---
   const state = {
@@ -212,47 +213,60 @@
     };
   }
 
-  // --- Render QR Code ---
+  // --- Render QR Code with smooth live update ---
   function updateQRCode() {
     const startTime = performance.now();
     const container = document.getElementById('qr-canvas-container');
-    container.innerHTML = '';
-
     const opts = buildQROptions();
 
-    if (window.QRCodeStyling) {
+    if (!window.QRCodeStyling) return;
+
+    if (!qrCodeInstance) {
+      container.innerHTML = '';
       qrCodeInstance = new QRCodeStyling(opts);
       qrCodeInstance.append(container);
-
-      setTimeout(() => {
-        const elapsed = Math.round(performance.now() - startTime);
-        document.getElementById('status-msg').textContent = `Rendered in ${elapsed}ms`;
-        document.getElementById('status-dim').textContent = `${state.resolution} × ${state.resolution} px`;
-        document.getElementById('status-ec').textContent = `Level ${state.ecLevel}`;
-        document.getElementById('status-scan').textContent = `Logo: ${state.logoSrc ? state.logoFilename : 'None'}`;
-        document.getElementById('payload-preview').textContent = `Encoded: ${state.data}`;
-
-        if (state.autoScan) {
-          verifyQRWithJSQR();
-        }
-      }, 50);
+    } else {
+      qrCodeInstance.update(opts);
     }
+
+    // Schedule scan verification after canvas draw completes
+    setTimeout(() => {
+      const elapsed = Math.round(performance.now() - startTime);
+      document.getElementById('status-msg').textContent = `Rendered in ${elapsed}ms`;
+      document.getElementById('status-dim').textContent = `${state.resolution} × ${state.resolution} px`;
+      document.getElementById('status-ec').textContent = `Level ${state.ecLevel}`;
+      document.getElementById('status-scan').textContent = `Logo: ${state.logoSrc ? state.logoFilename : 'None'}`;
+      document.getElementById('payload-preview').textContent = `Encoded: ${state.data}`;
+
+      if (state.autoScan) {
+        verifyQRWithJSQR();
+      }
+    }, 120);
   }
 
   function scheduleUpdate() {
     clearTimeout(renderDebounceTimer);
-    renderDebounceTimer = setTimeout(updateQRCode, 80);
+    renderDebounceTimer = setTimeout(updateQRCode, 60);
   }
 
   // --- Scan Verification with jsQR ---
-  function verifyQRWithJSQR() {
+  function verifyQRWithJSQR(retryCount = 0) {
     const canvas = document.querySelector('#qr-canvas-container canvas');
     const badge = document.getElementById('scan-badge');
     const badgeText = document.getElementById('scan-status-text');
 
     if (!canvas || !window.jsQR) {
-      badge.className = 'xp-scan-badge';
-      badgeText.textContent = 'Scan Test: Ready';
+      if (badge && badgeText) {
+        badge.className = 'xp-scan-badge';
+        badgeText.textContent = 'Scan Test: Ready';
+      }
+      return;
+    }
+
+    if (canvas.width === 0 || canvas.height === 0) {
+      if (retryCount < 3) {
+        setTimeout(() => verifyQRWithJSQR(retryCount + 1), 150);
+      }
       return;
     }
 
@@ -268,11 +282,11 @@
         badgeText.innerHTML = '<strong>✅ Scan Test: Verified & Readable!</strong>';
       } else {
         badge.className = 'xp-scan-badge warning';
-        badgeText.innerHTML = '<strong>⚠️ Scan Warning:</strong> Low contrast or logo scale too large';
+        badgeText.innerHTML = '<strong>⚠️ Scan Warning:</strong> Hard to decode (try reducing logo size or increasing contrast)';
       }
     } catch (e) {
       badge.className = 'xp-scan-badge';
-      badgeText.textContent = 'Scan Test: Verified';
+      badgeText.textContent = 'Scan Test: Ready';
     }
   }
 
@@ -334,25 +348,6 @@
     // Sound on buttons
     document.querySelectorAll('button, .xp-menu-item, .xp-tool-btn').forEach(el => {
       el.addEventListener('click', () => AudioEngine.playClick());
-    });
-
-    // Window Controls
-    document.getElementById('btn-win-min').addEventListener('click', () => {
-      alert('Application minimized to taskbar.');
-    });
-
-    document.getElementById('btn-win-max').addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
-    });
-
-    document.getElementById('btn-win-close').addEventListener('click', () => {
-      if (confirm('Close QR Code Generator?')) {
-        window.close();
-      }
     });
 
     // Menus
@@ -746,6 +741,7 @@
     document.getElementById('tool-new').addEventListener('click', resetDefaults);
     document.getElementById('menu-new-qr').addEventListener('click', resetDefaults);
     document.getElementById('menu-reset-all').addEventListener('click', resetDefaults);
+    document.getElementById('menu-reset-all-file').addEventListener('click', resetDefaults);
 
     // About Dialog
     const aboutModal = document.getElementById('about-modal');
@@ -771,12 +767,6 @@
 
     document.getElementById('menu-toggle-checkered').addEventListener('click', () => {
       previewBox.classList.toggle('checkered');
-    });
-
-    document.getElementById('menu-exit').addEventListener('click', () => {
-      if (confirm('Close QR Code Generator?')) {
-        window.close();
-      }
     });
   }
 

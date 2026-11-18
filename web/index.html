@@ -2,27 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>QR Code Generator - Windows XP Edition</title>
   <link rel="stylesheet" href="css/winxp.css">
 </head>
 <body>
 
-  <!-- Main Application Container -->
+  <!-- Main Application Container (No top titlebar, pure XP app workspace) -->
   <div id="app-container">
-    
-    <!-- Title Bar -->
-    <div class="xp-titlebar" id="window-titlebar">
-      <div class="xp-titlebar-title">
-        <img src="assets/app_icon.png" alt="icon">
-        <span>QR Code Generator - Professional Edition</span>
-      </div>
-      <div class="xp-titlebar-controls">
-        <button class="xp-btn-ctrl xp-btn-min" id="btn-win-min" title="Minimize">_</button>
-        <button class="xp-btn-ctrl xp-btn-max" id="btn-win-max" title="Maximize">□</button>
-        <button class="xp-btn-ctrl xp-btn-close" id="btn-win-close" title="Close">✕</button>
-      </div>
-    </div>
 
     <!-- Menu Bar -->
     <div class="xp-menubar">
@@ -36,7 +23,7 @@
           <div class="xp-dropdown-item" id="menu-save-svg">Save As SVG...</div>
           <div class="xp-dropdown-item" id="menu-save-jpeg">Save As JPEG...</div>
           <div class="xp-dropdown-separator"></div>
-          <div class="xp-dropdown-item" id="menu-exit">Exit</div>
+          <div class="xp-dropdown-item" id="menu-reset-all-file">Reset Defaults</div>
         </div>
       </div>
 
@@ -134,7 +121,7 @@
             <div class="xp-form-row">
               <input type="text" class="xp-input" id="input-url" value="https://github.com/rxoaman/qr-generator.git" placeholder="https://example.com">
             </div>
-            <div class="xp-pill-group" style="margin-top: 4px;">
+            <div class="xp-pill-group" style="margin-top: 6px;">
               <button class="xp-pill" id="quick-url-https">https://</button>
               <button class="xp-pill" id="quick-url-gh">GitHub Repo</button>
               <button class="xp-pill" id="quick-url-google">Google.com</button>
@@ -333,15 +320,15 @@
             <input type="file" id="file-logo" accept="image/*" style="display: none;">
             
             <!-- Current Logo Badge -->
-            <div id="logo-preview-badge" style="display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: #ffffff; border: 1px inset #7F9DB9; margin-bottom: 8px;">
-              <img id="logo-thumb" src="assets/voyager.png" style="width: 32px; height: 32px; object-fit: contain; border: 1px solid #D0D0BF;">
+            <div id="logo-preview-badge" style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #ffffff; border: 1px inset #7F9DB9; margin-bottom: 10px;">
+              <img id="logo-thumb" src="assets/voyager.png" style="width: 36px; height: 36px; object-fit: contain; border: 1px solid #D0D0BF;">
               <div style="flex: 1;">
-                <div id="logo-filename" style="font-weight: bold; color: #003399; font-size: 11px;">voyager.png (Default)</div>
-                <div style="font-size: 10px; color: #666666;">Centered inside QR code</div>
+                <div id="logo-filename" style="font-weight: bold; color: #003399; font-size: 12px;">voyager.png (Default)</div>
+                <div style="font-size: 11px; color: #666666;">Centered inside QR code</div>
               </div>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
               <button class="xp-button primary" id="btn-browse-logo">📁 Choose Custom Logo...</button>
               <button class="xp-button" id="btn-reset-default-logo">🔄 Reset to Voyager Logo</button>
               <button class="xp-button" id="btn-clear-logo">✕ Remove Logo</button>
@@ -387,7 +374,7 @@
                 <option value="H" selected>H - High (30% recovery - Recommended)</option>
               </select>
             </div>
-            <div style="color: #666666; font-size: 10px; margin-bottom: 8px;">
+            <div style="color: #666666; font-size: 11px; margin-bottom: 8px;">
               * Level H ensures high readability when a logo covers the center of the QR code.
             </div>
 
@@ -416,7 +403,7 @@
             </div>
             <div class="xp-checkbox-row">
               <input type="checkbox" id="check-audio-fx" checked>
-              <label for="check-audio-fx">Enable Windows XP Sound Effects</label>
+              <label for="check-audio-fx">Enable Sound Effects</label>
             </div>
           </div>
         </div>
@@ -436,22 +423,22 @@
         </div>
 
         <!-- Decoded Text Preview Box -->
-        <div style="background: #ffffff; border: 1px inset #7F9DB9; padding: 4px 6px; font-size: 10px; color: #444444; max-height: 38px; overflow-y: auto;" id="payload-preview">
+        <div style="background: #ffffff; border: 1px inset #7F9DB9; padding: 6px 8px; font-size: 11px; color: #333333; max-height: 48px; overflow-y: auto;" id="payload-preview">
           Encoded: https://github.com/rxoaman/qr-generator.git
         </div>
 
         <!-- Primary Actions -->
         <div class="xp-action-grid">
-          <button class="xp-button primary" id="btn-action-png" style="height: 34px; font-size: 12px;">
+          <button class="xp-button primary" id="btn-action-png">
             💾 <strong>Save PNG</strong>
           </button>
-          <button class="xp-button" id="btn-action-svg" style="height: 34px; font-size: 12px;">
+          <button class="xp-button" id="btn-action-svg">
             📐 <strong>Save SVG</strong>
           </button>
-          <button class="xp-button" id="btn-action-jpeg" style="height: 30px;">
+          <button class="xp-button" id="btn-action-jpeg">
             🖼️ Save JPEG
           </button>
-          <button class="xp-button" id="btn-action-copy" style="height: 30px;">
+          <button class="xp-button" id="btn-action-copy">
             📋 Copy Image
           </button>
         </div>
@@ -470,14 +457,9 @@
   <!-- Windows XP About Modal Dialog -->
   <div class="xp-modal-overlay" id="about-modal">
     <div class="xp-dialog">
-      <div class="xp-titlebar">
-        <div class="xp-titlebar-title">
-          <img src="assets/app_icon.png" alt="icon">
-          <span>About QR Code Generator</span>
-        </div>
-        <div class="xp-titlebar-controls">
-          <button class="xp-btn-ctrl xp-btn-close" id="btn-close-about">✕</button>
-        </div>
+      <div class="xp-dialog-header">
+        <span style="font-weight: bold; color: #fff;">About QR Code Generator</span>
+        <button class="xp-btn-ctrl xp-btn-close" id="btn-close-about">✕</button>
       </div>
       <div class="xp-dialog-body">
         <img src="assets/voyager.png" alt="Logo" style="width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; border: 1px solid #919B9C; padding: 2px; background: #fff;">
@@ -495,6 +477,7 @@
   </div>
 
   <!-- Load bundled offline scripts -->
+  <script src="js/voyager_logo.js"></script>
   <script src="js/qr-code-styling.js"></script>
   <script src="js/jsQR.js"></script>
   <script src="js/app.js"></script>
