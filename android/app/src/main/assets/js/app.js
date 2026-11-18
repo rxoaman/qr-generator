@@ -1,6 +1,7 @@
 /**
  * Windows XP QR Code Generator - Main Controller
  * Fully client-side, offline-capable, customizable QR generator
+ * Default Logo: voyager.png
  */
 
 (function () {
@@ -47,13 +48,13 @@
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, this.ctx.currentTime); // A5
+        osc.frequency.setValueAtTime(880, this.ctx.currentTime);
         gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.35);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start();
-        osc.stop(this.ctx.currentTime + 0.4);
+        osc.stop(this.ctx.currentTime + 0.35);
       } catch (e) {}
     },
 
@@ -62,7 +63,7 @@
       this.init();
       if (!this.ctx) return;
       try {
-        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        const notes = [523.25, 659.25, 783.99, 1046.50];
         notes.forEach((freq, idx) => {
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
@@ -80,6 +81,8 @@
     }
   };
 
+  const DEFAULT_LOGO = 'assets/voyager.png';
+
   // --- App State ---
   const state = {
     contentType: 'url',
@@ -93,7 +96,8 @@
     dotsStyle: 'square',
     cornerSquareStyle: 'square',
     cornerDotStyle: 'square',
-    logoSrc: 'assets/icons/winxp_logo.svg',
+    logoSrc: DEFAULT_LOGO,
+    logoFilename: 'voyager.png (Default)',
     logoScale: 0.20,
     logoMargin: 8,
     hideBackgroundDots: true,
@@ -121,7 +125,7 @@
       }
 
       case 'vcard': {
-        const name = document.getElementById('vcard-name').value.trim() || 'John Doe';
+        const name = document.getElementById('vcard-name').value.trim() || 'Aman Rao';
         const phone = document.getElementById('vcard-phone').value.trim();
         const email = document.getElementById('vcard-email').value.trim();
         const org = document.getElementById('vcard-org').value.trim();
@@ -153,10 +157,8 @@
   function buildQROptions(customSize = null) {
     const payload = getPayloadData();
     state.data = payload;
-
     const size = customSize || state.resolution;
 
-    // Dots color / gradient
     const dotsOptions = {
       type: state.dotsStyle
     };
@@ -174,12 +176,10 @@
       dotsOptions.color = state.fillColor;
     }
 
-    // Background color
     const backgroundOptions = {
       color: state.isTransparentBg ? 'transparent' : state.bgColor
     };
 
-    // Image / Logo options
     const imageOptions = {
       hideBackgroundDots: state.hideBackgroundDots,
       imageSize: state.logoScale,
@@ -224,12 +224,12 @@
       qrCodeInstance = new QRCodeStyling(opts);
       qrCodeInstance.append(container);
 
-      // Once appended, wait a microtick to get canvas and perform scan verification
       setTimeout(() => {
         const elapsed = Math.round(performance.now() - startTime);
         document.getElementById('status-msg').textContent = `Rendered in ${elapsed}ms`;
         document.getElementById('status-dim').textContent = `${state.resolution} × ${state.resolution} px`;
         document.getElementById('status-ec').textContent = `Level ${state.ecLevel}`;
+        document.getElementById('status-scan').textContent = `Logo: ${state.logoSrc ? state.logoFilename : 'None'}`;
         document.getElementById('payload-preview').textContent = `Encoded: ${state.data}`;
 
         if (state.autoScan) {
@@ -249,12 +249,10 @@
     const canvas = document.querySelector('#qr-canvas-container canvas');
     const badge = document.getElementById('scan-badge');
     const badgeText = document.getElementById('scan-status-text');
-    const statusScan = document.getElementById('status-scan');
 
     if (!canvas || !window.jsQR) {
       badge.className = 'xp-scan-badge';
       badgeText.textContent = 'Scan Test: Ready';
-      statusScan.textContent = 'Scan: Ready';
       return;
     }
 
@@ -268,11 +266,9 @@
       if (code) {
         badge.className = 'xp-scan-badge';
         badgeText.innerHTML = '<strong>✅ Scan Test: Verified & Readable!</strong>';
-        statusScan.textContent = 'Scan: Pass (100%)';
       } else {
         badge.className = 'xp-scan-badge warning';
-        badgeText.innerHTML = '<strong>⚠️ Scan Warning:</strong> Hard to decode (try reducing logo size or increasing contrast)';
-        statusScan.textContent = 'Scan: Low Contrast';
+        badgeText.innerHTML = '<strong>⚠️ Scan Warning:</strong> Low contrast or logo scale too large';
       }
     } catch (e) {
       badge.className = 'xp-scan-badge';
@@ -323,7 +319,7 @@
           const item = new ClipboardItem({ 'image/png': blob });
           await navigator.clipboard.write([item]);
           AudioEngine.playTada();
-          alert('Windows XP QR Generator:\n\nQR Code image successfully copied to Clipboard!');
+          alert('QR Code image successfully copied to Clipboard!');
         } catch (err) {
           alert('Could not copy directly to clipboard. You can save as PNG instead.');
         }
@@ -335,43 +331,27 @@
 
   // --- Setup UI Event Listeners ---
   function setupEventListeners() {
-    // Sound on all buttons
-    document.querySelectorAll('button, .xp-menu-item, .xp-tool-btn, .desktop-icon').forEach(el => {
+    // Sound on buttons
+    document.querySelectorAll('button, .xp-menu-item, .xp-tool-btn').forEach(el => {
       el.addEventListener('click', () => AudioEngine.playClick());
     });
 
     // Window Controls
-    const mainWindow = document.getElementById('main-window');
-    const taskbarBtn = document.getElementById('taskbar-app-btn');
-
     document.getElementById('btn-win-min').addEventListener('click', () => {
-      mainWindow.style.display = 'none';
-      taskbarBtn.classList.remove('active');
-    });
-
-    taskbarBtn.addEventListener('click', () => {
-      if (mainWindow.style.display === 'none') {
-        mainWindow.style.display = 'flex';
-        taskbarBtn.classList.add('active');
-      } else {
-        mainWindow.style.display = 'none';
-        taskbarBtn.classList.remove('active');
-      }
-    });
-
-    document.getElementById('dicon-qr').addEventListener('dblclick', () => {
-      mainWindow.style.display = 'flex';
-      taskbarBtn.classList.add('active');
+      alert('Application minimized to taskbar.');
     });
 
     document.getElementById('btn-win-max').addEventListener('click', () => {
-      mainWindow.classList.toggle('maximized');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
     });
 
     document.getElementById('btn-win-close').addEventListener('click', () => {
-      if (confirm('Are you sure you want to exit Windows XP QR Generator?')) {
-        mainWindow.style.display = 'none';
-        taskbarBtn.classList.remove('active');
+      if (confirm('Close QR Code Generator?')) {
+        window.close();
       }
     });
 
@@ -430,7 +410,7 @@
       });
     });
 
-    // Content input fields change
+    // Content input fields
     const inputsToWatch = [
       'input-url', 'wifi-ssid', 'wifi-pass', 'wifi-auth', 'wifi-hidden',
       'vcard-name', 'vcard-phone', 'vcard-email', 'vcard-org',
@@ -464,7 +444,7 @@
       scheduleUpdate();
     });
 
-    // Color Pickers & Hex synchronization
+    // Color Pickers & Hex sync
     const colorFill = document.getElementById('color-fill');
     const hexFill = document.getElementById('hex-fill');
     const colorBg = document.getElementById('color-bg');
@@ -517,7 +497,7 @@
       }
     });
 
-    // Swatches click
+    // Swatches
     document.querySelectorAll('.xp-swatch').forEach(swatch => {
       swatch.addEventListener('click', () => {
         const color = swatch.getAttribute('data-color');
@@ -549,7 +529,7 @@
       scheduleUpdate();
     });
 
-    // Transparent Background toggle
+    // Transparent Background
     const checkBgTrans = document.getElementById('check-bg-transparent');
     const previewBox = document.getElementById('preview-box');
     checkBgTrans.addEventListener('change', (e) => {
@@ -576,9 +556,15 @@
       scheduleUpdate();
     });
 
-    // Logo upload
+    // --- Center Logo Controls ---
     const fileLogo = document.getElementById('file-logo');
+    const logoThumb = document.getElementById('logo-thumb');
+    const logoFilename = document.getElementById('logo-filename');
+
+    // Browse custom logo
     document.getElementById('btn-browse-logo').addEventListener('click', () => fileLogo.click());
+    document.getElementById('tool-open-logo').addEventListener('click', () => fileLogo.click());
+    document.getElementById('menu-open-logo').addEventListener('click', () => fileLogo.click());
 
     fileLogo.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -586,31 +572,35 @@
         const reader = new FileReader();
         reader.onload = (event) => {
           state.logoSrc = event.target.result;
-          document.getElementById('logo-thumb').src = event.target.result;
-          document.getElementById('logo-filename').textContent = file.name;
+          state.logoFilename = file.name;
+          logoThumb.src = event.target.result;
+          logoThumb.style.display = 'block';
+          logoFilename.textContent = file.name;
           scheduleUpdate();
         };
         reader.readAsDataURL(file);
       }
     });
 
-    // Sample Logos
-    document.querySelectorAll('.xp-pill[data-sample]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const src = btn.getAttribute('data-sample');
-        state.logoSrc = src;
-        document.getElementById('logo-thumb').src = src;
-        document.getElementById('logo-filename').textContent = src.split('/').pop();
-        scheduleUpdate();
-      });
+    // Reset to Default Voyager Logo
+    document.getElementById('btn-reset-default-logo').addEventListener('click', () => {
+      state.logoSrc = DEFAULT_LOGO;
+      state.logoFilename = 'voyager.png (Default)';
+      logoThumb.src = DEFAULT_LOGO;
+      logoThumb.style.display = 'block';
+      logoFilename.textContent = 'voyager.png (Default)';
+      scheduleUpdate();
+      AudioEngine.playDing();
     });
 
-    // Clear Logo
+    // Remove Logo
     document.getElementById('btn-clear-logo').addEventListener('click', () => {
       state.logoSrc = '';
-      document.getElementById('logo-thumb').src = '';
-      document.getElementById('logo-filename').textContent = 'No logo selected';
+      state.logoFilename = 'None';
+      logoThumb.style.display = 'none';
+      logoFilename.textContent = 'No logo selected (Plain QR)';
       scheduleUpdate();
+      AudioEngine.playDing();
     });
 
     // Logo Sliders
@@ -669,41 +659,14 @@
     // Audio FX toggle
     const checkAudio = document.getElementById('check-audio-fx');
     const soundLabel = document.getElementById('sound-label');
-    const traySound = document.getElementById('tray-sound-icon');
     function toggleAudio(val) {
       AudioEngine.enabled = val;
       checkAudio.checked = val;
       soundLabel.textContent = `Sound: ${val ? 'On' : 'Off'}`;
-      traySound.textContent = val ? '🔊' : '🔇';
     }
     checkAudio.addEventListener('change', (e) => toggleAudio(e.target.checked));
     document.getElementById('tool-sound').addEventListener('click', () => toggleAudio(!AudioEngine.enabled));
-    traySound.addEventListener('click', () => toggleAudio(!AudioEngine.enabled));
     document.getElementById('menu-sound-toggle').addEventListener('click', () => toggleAudio(!AudioEngine.enabled));
-
-    // Wallpaper Toggle
-    let blissActive = true;
-    function toggleWallpaper() {
-      blissActive = !blissActive;
-      document.body.style.backgroundImage = blissActive ? "url('assets/retro_hills.svg')" : 'none';
-      document.body.style.backgroundColor = blissActive ? 'var(--xp-desktop-bg)' : '#004e98';
-    }
-    document.getElementById('tool-wallpaper').addEventListener('click', toggleWallpaper);
-    document.getElementById('menu-toggle-bg').addEventListener('click', toggleWallpaper);
-
-    // Transparency Grid Toggle
-    document.getElementById('menu-toggle-checkered').addEventListener('click', () => {
-      previewBox.classList.toggle('checkered');
-    });
-
-    // Full Screen
-    document.getElementById('menu-toggle-fullscreen').addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
-    });
 
     // Save & Copy Actions
     document.getElementById('btn-action-png').addEventListener('click', savePNG);
@@ -755,9 +718,14 @@
       document.getElementById('select-corner-square').value = 'square';
       state.cornerDotStyle = 'square';
       document.getElementById('select-corner-dot').value = 'square';
-      state.logoSrc = 'assets/icons/winxp_logo.svg';
-      document.getElementById('logo-thumb').src = 'assets/icons/winxp_logo.svg';
-      document.getElementById('logo-filename').textContent = 'Default: winxp_logo.svg';
+      
+      // Default logo: voyager.png
+      state.logoSrc = DEFAULT_LOGO;
+      state.logoFilename = 'voyager.png (Default)';
+      logoThumb.src = DEFAULT_LOGO;
+      logoThumb.style.display = 'block';
+      logoFilename.textContent = 'voyager.png (Default)';
+      
       state.logoScale = 0.20;
       sliderLogoScale.value = 20;
       valLogoScale.textContent = '20%';
@@ -779,10 +747,6 @@
     document.getElementById('menu-new-qr').addEventListener('click', resetDefaults);
     document.getElementById('menu-reset-all').addEventListener('click', resetDefaults);
 
-    // Toolbar Open Logo
-    document.getElementById('tool-open-logo').addEventListener('click', () => fileLogo.click());
-    document.getElementById('menu-open-logo').addEventListener('click', () => fileLogo.click());
-
     // About Dialog
     const aboutModal = document.getElementById('about-modal');
     function openAbout() {
@@ -796,17 +760,6 @@
     document.getElementById('btn-close-about').addEventListener('click', closeAbout);
     document.getElementById('btn-about-ok').addEventListener('click', closeAbout);
 
-    // External links
-    document.getElementById('menu-github-link').addEventListener('click', () => {
-      window.open('https://github.com/rxoaman/qr-generator.git', '_blank');
-    });
-    document.getElementById('dicon-ie').addEventListener('dblclick', () => {
-      window.open('https://github.com/rxoaman/qr-generator.git', '_blank');
-    });
-    document.getElementById('dicon-computer').addEventListener('dblclick', openAbout);
-    document.getElementById('dicon-floppy').addEventListener('dblclick', savePNG);
-    document.getElementById('start-btn').addEventListener('click', openAbout);
-
     // Presets in menu bar
     document.querySelectorAll('.xp-dropdown-item[data-preset]').forEach(item => {
       item.addEventListener('click', () => {
@@ -816,17 +769,15 @@
       });
     });
 
-    // Real-time Clock
-    function updateClock() {
-      const now = new Date();
-      let hours = now.getHours();
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const ampm = hours >= 12 ? 'PM' : 'AM';
-      hours = hours % 12 || 12;
-      document.getElementById('tray-time').textContent = `${hours}:${minutes} ${ampm}`;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
+    document.getElementById('menu-toggle-checkered').addEventListener('click', () => {
+      previewBox.classList.toggle('checkered');
+    });
+
+    document.getElementById('menu-exit').addEventListener('click', () => {
+      if (confirm('Close QR Code Generator?')) {
+        window.close();
+      }
+    });
   }
 
   // --- Initialize App ---

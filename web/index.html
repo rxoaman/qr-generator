@@ -8,521 +8,462 @@
 </head>
 <body>
 
-  <!-- Windows XP Desktop -->
-  <div id="xp-desktop">
-    <!-- Desktop Icons -->
-    <div class="desktop-icons">
-      <div class="desktop-icon" id="dicon-computer" title="My Computer">
-        <img src="assets/icons/computer.svg" alt="My Computer">
-        <span>My Computer</span>
+  <!-- Main Application Container -->
+  <div id="app-container">
+    
+    <!-- Title Bar -->
+    <div class="xp-titlebar" id="window-titlebar">
+      <div class="xp-titlebar-title">
+        <img src="assets/app_icon.png" alt="icon">
+        <span>QR Code Generator - Professional Edition</span>
       </div>
-      <div class="desktop-icon selected" id="dicon-qr" title="QR Code Generator">
-        <img src="assets/icons/winxp_logo.svg" alt="QR Generator">
-        <span>QR Generator</span>
-      </div>
-      <div class="desktop-icon" id="dicon-ie" title="GitHub Repository">
-        <img src="assets/icons/ie.svg" alt="Internet Explorer">
-        <span>GitHub Repo</span>
-      </div>
-      <div class="desktop-icon" id="dicon-floppy" title="Save Project">
-        <img src="assets/icons/floppy.svg" alt="Save">
-        <span>Save / Export</span>
+      <div class="xp-titlebar-controls">
+        <button class="xp-btn-ctrl xp-btn-min" id="btn-win-min" title="Minimize">_</button>
+        <button class="xp-btn-ctrl xp-btn-max" id="btn-win-max" title="Maximize">□</button>
+        <button class="xp-btn-ctrl xp-btn-close" id="btn-win-close" title="Close">✕</button>
       </div>
     </div>
 
-    <!-- Main Windows XP Application Window -->
-    <div class="xp-window" id="main-window">
-      <!-- Title Bar -->
-      <div class="xp-titlebar" id="window-titlebar">
-        <div class="xp-titlebar-title">
-          <img src="assets/icons/winxp_logo.svg" alt="icon">
-          <span>QR Code Generator - Professional Edition</span>
-        </div>
-        <div class="xp-titlebar-controls">
-          <button class="xp-btn-ctrl xp-btn-min" id="btn-win-min" title="Minimize">_</button>
-          <button class="xp-btn-ctrl xp-btn-max" id="btn-win-max" title="Maximize">□</button>
-          <button class="xp-btn-ctrl xp-btn-close" id="btn-win-close" title="Close">✕</button>
-        </div>
-      </div>
-
-      <!-- Menu Bar -->
-      <div class="xp-menubar">
-        <div class="xp-menu-item" id="menu-file">
-          <u>F</u>ile
-          <div class="xp-dropdown-menu" id="dropdown-file">
-            <div class="xp-dropdown-item" id="menu-new-qr">New QR Code</div>
-            <div class="xp-dropdown-item" id="menu-open-logo">Open Logo Image...</div>
-            <div class="xp-dropdown-separator"></div>
-            <div class="xp-dropdown-item" id="menu-save-png">Save As PNG...</div>
-            <div class="xp-dropdown-item" id="menu-save-svg">Save As SVG...</div>
-            <div class="xp-dropdown-item" id="menu-save-jpeg">Save As JPEG...</div>
-            <div class="xp-dropdown-separator"></div>
-            <div class="xp-dropdown-item" id="menu-exit">Exit</div>
-          </div>
-        </div>
-
-        <div class="xp-menu-item" id="menu-edit">
-          <u>E</u>dit
-          <div class="xp-dropdown-menu" id="dropdown-edit">
-            <div class="xp-dropdown-item" id="menu-copy-img">Copy Image</div>
-            <div class="xp-dropdown-item" id="menu-random-colors">Randomize Colors</div>
-            <div class="xp-dropdown-separator"></div>
-            <div class="xp-dropdown-item" id="menu-reset-all">Reset to Defaults</div>
-          </div>
-        </div>
-
-        <div class="xp-menu-item" id="menu-view">
-          <u>V</u>iew
-          <div class="xp-dropdown-menu" id="dropdown-view">
-            <div class="xp-dropdown-item" id="menu-toggle-bg">Toggle Bliss Wallpaper</div>
-            <div class="xp-dropdown-item" id="menu-toggle-checkered">Toggle Transparency Grid</div>
-            <div class="xp-dropdown-item" id="menu-toggle-fullscreen">Full Screen</div>
-          </div>
-        </div>
-
-        <div class="xp-menu-item" id="menu-presets">
-          <u>P</u>resets
-          <div class="xp-dropdown-menu" id="dropdown-presets">
-            <div class="xp-dropdown-item" data-preset="url">Website / URL</div>
-            <div class="xp-dropdown-item" data-preset="wifi">Wi-Fi Network</div>
-            <div class="xp-dropdown-item" data-preset="vcard">Contact Card (vCard)</div>
-            <div class="xp-dropdown-item" data-preset="email">Email Message</div>
-            <div class="xp-dropdown-item" data-preset="sms">SMS Text</div>
-            <div class="xp-dropdown-item" data-preset="text">Plain Text</div>
-          </div>
-        </div>
-
-        <div class="xp-menu-item" id="menu-help">
-          <u>H</u>elp
-          <div class="xp-dropdown-menu" id="dropdown-help">
-            <div class="xp-dropdown-item" id="menu-sound-toggle">Toggle Sound Effects</div>
-            <div class="xp-dropdown-item" id="menu-github-link">Visit GitHub Project</div>
-            <div class="xp-dropdown-separator"></div>
-            <div class="xp-dropdown-item" id="menu-about">About QR Generator...</div>
-          </div>
+    <!-- Menu Bar -->
+    <div class="xp-menubar">
+      <div class="xp-menu-item" id="menu-file">
+        <u>F</u>ile
+        <div class="xp-dropdown-menu" id="dropdown-file">
+          <div class="xp-dropdown-item" id="menu-new-qr">New QR Code</div>
+          <div class="xp-dropdown-item" id="menu-open-logo">Open Custom Logo...</div>
+          <div class="xp-dropdown-separator"></div>
+          <div class="xp-dropdown-item" id="menu-save-png">Save As PNG...</div>
+          <div class="xp-dropdown-item" id="menu-save-svg">Save As SVG...</div>
+          <div class="xp-dropdown-item" id="menu-save-jpeg">Save As JPEG...</div>
+          <div class="xp-dropdown-separator"></div>
+          <div class="xp-dropdown-item" id="menu-exit">Exit</div>
         </div>
       </div>
 
-      <!-- Action Toolbar -->
-      <div class="xp-toolbar">
-        <button class="xp-tool-btn" id="tool-new" title="New QR Code">
-          📄 <span>New</span>
-        </button>
-        <button class="xp-tool-btn" id="tool-open-logo" title="Browse for logo">
-          📁 <span>Open Logo</span>
-        </button>
-        <div class="xp-tool-separator"></div>
-        <button class="xp-tool-btn" id="tool-save-png" title="Download PNG">
-          💾 <span>Save PNG</span>
-        </button>
-        <button class="xp-tool-btn" id="tool-save-svg" title="Download SVG">
-          📐 <span>Save SVG</span>
-        </button>
-        <button class="xp-tool-btn" id="tool-copy" title="Copy to Clipboard">
-          📋 <span>Copy</span>
-        </button>
-        <div class="xp-tool-separator"></div>
-        <button class="xp-tool-btn" id="tool-random" title="Randomize Colors">
-          🎨 <span>Randomize</span>
-        </button>
-        <button class="xp-tool-btn" id="tool-sound" title="Toggle Sound">
-          🔊 <span id="sound-label">Sound: On</span>
-        </button>
-        <button class="xp-tool-btn" id="tool-wallpaper" title="Toggle Wallpaper">
-          🌄 <span>Wallpaper</span>
-        </button>
+      <div class="xp-menu-item" id="menu-edit">
+        <u>E</u>dit
+        <div class="xp-dropdown-menu" id="dropdown-edit">
+          <div class="xp-dropdown-item" id="menu-copy-img">Copy Image to Clipboard</div>
+          <div class="xp-dropdown-item" id="menu-random-colors">Randomize Colors</div>
+          <div class="xp-dropdown-separator"></div>
+          <div class="xp-dropdown-item" id="menu-reset-all">Reset to Defaults</div>
+        </div>
       </div>
 
-      <!-- Main Content Area -->
-      <div class="xp-window-content">
+      <div class="xp-menu-item" id="menu-presets">
+        <u>P</u>resets
+        <div class="xp-dropdown-menu" id="dropdown-presets">
+          <div class="xp-dropdown-item" data-preset="url">Website / URL</div>
+          <div class="xp-dropdown-item" data-preset="wifi">Wi-Fi Network</div>
+          <div class="xp-dropdown-item" data-preset="vcard">Contact Card (vCard)</div>
+          <div class="xp-dropdown-item" data-preset="email">Email Message</div>
+          <div class="xp-dropdown-item" data-preset="sms">SMS Text</div>
+          <div class="xp-dropdown-item" data-preset="text">Plain Text</div>
+        </div>
+      </div>
+
+      <div class="xp-menu-item" id="menu-help">
+        <u>H</u>elp
+        <div class="xp-dropdown-menu" id="dropdown-help">
+          <div class="xp-dropdown-item" id="menu-sound-toggle">Toggle Sound Effects</div>
+          <div class="xp-dropdown-item" id="menu-toggle-checkered">Toggle Transparency Grid</div>
+          <div class="xp-dropdown-separator"></div>
+          <div class="xp-dropdown-item" id="menu-about">About QR Generator...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Toolbar -->
+    <div class="xp-toolbar">
+      <button class="xp-tool-btn" id="tool-new" title="New QR Code">
+        📄 <span>New</span>
+      </button>
+      <button class="xp-tool-btn" id="tool-open-logo" title="Choose custom logo image">
+        📁 <span>Choose Logo</span>
+      </button>
+      <div class="xp-tool-separator"></div>
+      <button class="xp-tool-btn" id="tool-save-png" title="Download PNG">
+        💾 <span>Save PNG</span>
+      </button>
+      <button class="xp-tool-btn" id="tool-save-svg" title="Download SVG">
+        📐 <span>Save SVG</span>
+      </button>
+      <button class="xp-tool-btn" id="tool-copy" title="Copy to Clipboard">
+        📋 <span>Copy</span>
+      </button>
+      <div class="xp-tool-separator"></div>
+      <button class="xp-tool-btn" id="tool-random" title="Randomize Colors">
+        🎨 <span>Randomize</span>
+      </button>
+      <button class="xp-tool-btn" id="tool-sound" title="Toggle Sound">
+        🔊 <span id="sound-label">Sound: On</span>
+      </button>
+    </div>
+
+    <!-- Main Content Workspace -->
+    <div class="xp-window-content">
+      
+      <!-- Left Panel: Tabs & Controls -->
+      <div class="xp-left-panel">
         
-        <!-- Left Panel: Tabs & Settings -->
-        <div class="xp-left-panel">
-          <!-- Tab Headers -->
-          <div class="xp-tabs-header">
-            <button class="xp-tab-btn active" data-tab="tab-content">Content</button>
-            <button class="xp-tab-btn" data-tab="tab-style">Colors & Dots</button>
-            <button class="xp-tab-btn" data-tab="tab-logo">Center Logo</button>
-            <button class="xp-tab-btn" data-tab="tab-settings">Settings</button>
+        <!-- Tab Headers -->
+        <div class="xp-tabs-header">
+          <button class="xp-tab-btn active" data-tab="tab-content">Link & Content</button>
+          <button class="xp-tab-btn" data-tab="tab-style">Colors & Dots</button>
+          <button class="xp-tab-btn" data-tab="tab-logo">Center Logo</button>
+          <button class="xp-tab-btn" data-tab="tab-settings">Settings</button>
+        </div>
+
+        <!-- Tab 1: Content -->
+        <div class="xp-tab-pane active" id="tab-content">
+          <div class="xp-groupbox">
+            <legend>Select Content Type</legend>
+            <div class="xp-pill-group">
+              <button class="xp-pill active" data-type="url">🔗 URL / Link</button>
+              <button class="xp-pill" data-type="wifi">📶 Wi-Fi</button>
+              <button class="xp-pill" data-type="vcard">👤 Contact (vCard)</button>
+              <button class="xp-pill" data-type="email">✉️ Email</button>
+              <button class="xp-pill" data-type="sms">💬 SMS</button>
+              <button class="xp-pill" data-type="text">📝 Plain Text</button>
+            </div>
           </div>
 
-          <!-- Tab 1: Content -->
-          <div class="xp-tab-pane active" id="tab-content">
-            <!-- Preset Pills -->
-            <div class="xp-groupbox">
-              <legend>Data Type</legend>
-              <div class="xp-pill-group">
-                <button class="xp-pill active" data-type="url">🔗 Link / URL</button>
-                <button class="xp-pill" data-type="wifi">📶 Wi-Fi</button>
-                <button class="xp-pill" data-type="vcard">👤 Contact (vCard)</button>
-                <button class="xp-pill" data-type="email">✉️ Email</button>
-                <button class="xp-pill" data-type="sms">💬 SMS</button>
-                <button class="xp-pill" data-type="text">📝 Plain Text</button>
+          <!-- URL Panel -->
+          <div class="xp-groupbox content-subpanel" id="panel-url">
+            <legend>URL Address</legend>
+            <div class="xp-form-row">
+              <input type="text" class="xp-input" id="input-url" value="https://github.com/rxoaman/qr-generator.git" placeholder="https://example.com">
+            </div>
+            <div class="xp-pill-group" style="margin-top: 4px;">
+              <button class="xp-pill" id="quick-url-https">https://</button>
+              <button class="xp-pill" id="quick-url-gh">GitHub Repo</button>
+              <button class="xp-pill" id="quick-url-google">Google.com</button>
+              <button class="xp-pill" id="quick-url-yt">YouTube.com</button>
+            </div>
+          </div>
+
+          <!-- Wi-Fi Panel -->
+          <div class="xp-groupbox content-subpanel" id="panel-wifi" style="display: none;">
+            <legend>Wi-Fi Configuration</legend>
+            <div class="xp-form-row">
+              <label for="wifi-ssid">Network (SSID):</label>
+              <input type="text" class="xp-input" id="wifi-ssid" placeholder="MyWiFi" value="Retro-WiFi-XP">
+            </div>
+            <div class="xp-form-row">
+              <label for="wifi-pass">Password:</label>
+              <input type="text" class="xp-input" id="wifi-pass" placeholder="Network Password" value="Voyager2026">
+            </div>
+            <div class="xp-form-row">
+              <label for="wifi-auth">Security Type:</label>
+              <select class="xp-select" id="wifi-auth">
+                <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (Open Network)</option>
+              </select>
+            </div>
+            <div class="xp-checkbox-row">
+              <input type="checkbox" id="wifi-hidden">
+              <label for="wifi-hidden">Hidden SSID Network</label>
+            </div>
+          </div>
+
+          <!-- vCard Panel -->
+          <div class="xp-groupbox content-subpanel" id="panel-vcard" style="display: none;">
+            <legend>Contact Card (vCard 3.0)</legend>
+            <div class="xp-form-row">
+              <label for="vcard-name">Full Name:</label>
+              <input type="text" class="xp-input" id="vcard-name" placeholder="Full Name" value="Aman Rao">
+            </div>
+            <div class="xp-form-row">
+              <label for="vcard-phone">Phone Number:</label>
+              <input type="text" class="xp-input" id="vcard-phone" placeholder="+1 234 567 8900" value="+91 9876543210">
+            </div>
+            <div class="xp-form-row">
+              <label for="vcard-email">Email Address:</label>
+              <input type="email" class="xp-input" id="vcard-email" placeholder="email@domain.com" value="rxoaman@github.com">
+            </div>
+            <div class="xp-form-row">
+              <label for="vcard-org">Organization:</label>
+              <input type="text" class="xp-input" id="vcard-org" placeholder="Company or Title" value="Software Developer">
+            </div>
+          </div>
+
+          <!-- Email Panel -->
+          <div class="xp-groupbox content-subpanel" id="panel-email" style="display: none;">
+            <legend>Email Message</legend>
+            <div class="xp-form-row">
+              <label for="email-to">Recipient:</label>
+              <input type="email" class="xp-input" id="email-to" placeholder="recipient@example.com" value="contact@example.com">
+            </div>
+            <div class="xp-form-row">
+              <label for="email-subject">Subject:</label>
+              <input type="text" class="xp-input" id="email-subject" placeholder="Email Subject" value="Hello from QR Code">
+            </div>
+            <div class="xp-form-row">
+              <label for="email-body">Message:</label>
+              <textarea class="xp-textarea" id="email-body" placeholder="Message content">Sent via Windows XP QR Code Generator.</textarea>
+            </div>
+          </div>
+
+          <!-- SMS Panel -->
+          <div class="xp-groupbox content-subpanel" id="panel-sms" style="display: none;">
+            <legend>SMS Message</legend>
+            <div class="xp-form-row">
+              <label for="sms-phone">Phone Number:</label>
+              <input type="text" class="xp-input" id="sms-phone" placeholder="+123456789" value="+1234567890">
+            </div>
+            <div class="xp-form-row">
+              <label for="sms-body">Message Body:</label>
+              <textarea class="xp-textarea" id="sms-body" placeholder="SMS text">Check out this QR Code Generator!</textarea>
+            </div>
+          </div>
+
+          <!-- Plain Text Panel -->
+          <div class="xp-groupbox content-subpanel" id="panel-text" style="display: none;">
+            <legend>Plain Text</legend>
+            <textarea class="xp-textarea" id="input-text" style="height: 110px;" placeholder="Type any text to encode...">Windows XP Edition QR Code Generator.</textarea>
+          </div>
+        </div>
+
+        <!-- Tab 2: Colors & Dots -->
+        <div class="xp-tab-pane" id="tab-style">
+          <!-- QR Fill Color -->
+          <div class="xp-groupbox">
+            <legend>Modules Color (Foreground)</legend>
+            <div class="xp-form-row">
+              <label for="color-fill">Fill Color:</label>
+              <div class="xp-color-picker-wrap">
+                <input type="color" class="xp-color-input" id="color-fill" value="#0055ea">
+                <input type="text" class="xp-input xp-color-hex" id="hex-fill" value="#0055EA">
+                <div class="xp-swatches">
+                  <div class="xp-swatch" style="background: #000000;" title="Classic Black" data-color="#000000"></div>
+                  <div class="xp-swatch" style="background: #0055ea;" title="Luna Blue" data-color="#0055ea"></div>
+                  <div class="xp-swatch" style="background: #b91500;" title="XP Crimson" data-color="#b91500"></div>
+                  <div class="xp-swatch" style="background: #398327;" title="Start Green" data-color="#398327"></div>
+                  <div class="xp-swatch" style="background: #6a1b9a;" title="Royal Purple" data-color="#6a1b9a"></div>
+                  <div class="xp-swatch" style="background: #172554;" title="Midnight Navy" data-color="#172554"></div>
+                </div>
               </div>
             </div>
 
-            <!-- URL Panel -->
-            <div class="xp-groupbox content-subpanel" id="panel-url">
-              <legend>URL Address</legend>
-              <div class="xp-form-row">
-                <input type="text" class="xp-input" id="input-url" value="https://github.com/rxoaman/qr-generator.git" placeholder="https://example.com">
-              </div>
-              <div class="xp-pill-group" style="margin-top: 4px;">
-                <button class="xp-pill" id="quick-url-https">https://</button>
-                <button class="xp-pill" id="quick-url-gh">GitHub Repo</button>
-                <button class="xp-pill" id="quick-url-google">Google.com</button>
-                <button class="xp-pill" id="quick-url-yt">YouTube.com</button>
-              </div>
+            <!-- Gradient Option -->
+            <div class="xp-checkbox-row">
+              <input type="checkbox" id="check-gradient">
+              <label for="check-gradient">Use Color Gradient</label>
             </div>
 
-            <!-- Wi-Fi Panel -->
-            <div class="xp-groupbox content-subpanel" id="panel-wifi" style="display: none;">
-              <legend>Wi-Fi Network Configuration</legend>
+            <div id="gradient-options" style="display: none; margin-top: 6px; padding-left: 12px; border-left: 2px solid #7F9DB9;">
               <div class="xp-form-row">
-                <label for="wifi-ssid">Network (SSID):</label>
-                <input type="text" class="xp-input" id="wifi-ssid" placeholder="MyHomeWiFi" value="Retro-WiFi-XP">
-              </div>
-              <div class="xp-form-row">
-                <label for="wifi-pass">Password:</label>
-                <input type="text" class="xp-input" id="wifi-pass" placeholder="Network Password" value="WindowsXP2001">
-              </div>
-              <div class="xp-form-row">
-                <label for="wifi-auth">Security:</label>
-                <select class="xp-select" id="wifi-auth">
-                  <option value="WPA" selected>WPA / WPA2 / WPA3</option>
-                  <option value="WEP">WEP</option>
-                  <option value="nopass">None (Open Network)</option>
+                <label for="gradient-type">Gradient Type:</label>
+                <select class="xp-select" id="gradient-type">
+                  <option value="linear" selected>Linear</option>
+                  <option value="radial">Radial</option>
                 </select>
               </div>
-              <div class="xp-checkbox-row">
-                <input type="checkbox" id="wifi-hidden">
-                <label for="wifi-hidden">Hidden SSID Network</label>
-              </div>
-            </div>
-
-            <!-- vCard Panel -->
-            <div class="xp-groupbox content-subpanel" id="panel-vcard" style="display: none;">
-              <legend>Contact Information (vCard 3.0)</legend>
               <div class="xp-form-row">
-                <label for="vcard-name">Full Name:</label>
-                <input type="text" class="xp-input" id="vcard-name" placeholder="John Doe" value="Aman Rao">
-              </div>
-              <div class="xp-form-row">
-                <label for="vcard-phone">Phone Number:</label>
-                <input type="text" class="xp-input" id="vcard-phone" placeholder="+1 234 567 8900" value="+91 9876543210">
-              </div>
-              <div class="xp-form-row">
-                <label for="vcard-email">Email Address:</label>
-                <input type="email" class="xp-input" id="vcard-email" placeholder="john@example.com" value="rxoaman@github.com">
-              </div>
-              <div class="xp-form-row">
-                <label for="vcard-org">Company / Org:</label>
-                <input type="text" class="xp-input" id="vcard-org" placeholder="Acme Corp" value="Software Developer">
-              </div>
-            </div>
-
-            <!-- Email Panel -->
-            <div class="xp-groupbox content-subpanel" id="panel-email" style="display: none;">
-              <legend>Email Template</legend>
-              <div class="xp-form-row">
-                <label for="email-to">Recipient:</label>
-                <input type="email" class="xp-input" id="email-to" placeholder="hello@example.com" value="contact@example.com">
-              </div>
-              <div class="xp-form-row">
-                <label for="email-subject">Subject:</label>
-                <input type="text" class="xp-input" id="email-subject" placeholder="Inquiry" value="Hello from QR Code">
-              </div>
-              <div class="xp-form-row">
-                <label for="email-body">Body:</label>
-                <textarea class="xp-textarea" id="email-body" placeholder="Message content">Sent via Windows XP QR Code Generator.</textarea>
-              </div>
-            </div>
-
-            <!-- SMS Panel -->
-            <div class="xp-groupbox content-subpanel" id="panel-sms" style="display: none;">
-              <legend>SMS Message</legend>
-              <div class="xp-form-row">
-                <label for="sms-phone">Phone Number:</label>
-                <input type="text" class="xp-input" id="sms-phone" placeholder="+123456789" value="+1234567890">
-              </div>
-              <div class="xp-form-row">
-                <label for="sms-body">Message:</label>
-                <textarea class="xp-textarea" id="sms-body" placeholder="SMS text">Check out this cool QR generator!</textarea>
-              </div>
-            </div>
-
-            <!-- Plain Text Panel -->
-            <div class="xp-groupbox content-subpanel" id="panel-text" style="display: none;">
-              <legend>Freeform Text</legend>
-              <textarea class="xp-textarea" id="input-text" style="height: 100px;" placeholder="Type any text here...">Windows XP: Experience the best of the digital age.</textarea>
-            </div>
-          </div>
-
-          <!-- Tab 2: Colors & Dots -->
-          <div class="xp-tab-pane" id="tab-style">
-            <!-- QR Foreground / Fill Color -->
-            <div class="xp-groupbox">
-              <legend>QR Modules Color (Foreground)</legend>
-              <div class="xp-form-row">
-                <label for="color-fill">Fill Color:</label>
+                <label for="color-gradient">Second Color:</label>
                 <div class="xp-color-picker-wrap">
-                  <input type="color" class="xp-color-input" id="color-fill" value="#0055ea">
-                  <input type="text" class="xp-input xp-color-hex" id="hex-fill" value="#0055EA">
-                  <div class="xp-swatches">
-                    <div class="xp-swatch" style="background: #000000;" title="Classic Black" data-color="#000000"></div>
-                    <div class="xp-swatch" style="background: #0055ea;" title="Luna Blue" data-color="#0055ea"></div>
-                    <div class="xp-swatch" style="background: #b91500;" title="XP Crimson" data-color="#b91500"></div>
-                    <div class="xp-swatch" style="background: #398327;" title="Start Green" data-color="#398327"></div>
-                    <div class="xp-swatch" style="background: #6a1b9a;" title="Royal Purple" data-color="#6a1b9a"></div>
-                    <div class="xp-swatch" style="background: #172554;" title="Midnight Navy" data-color="#172554"></div>
-                  </div>
+                  <input type="color" class="xp-color-input" id="color-gradient" value="#3593ff">
+                  <input type="text" class="xp-input xp-color-hex" id="hex-gradient" value="#3593FF">
                 </div>
-              </div>
-
-              <!-- Gradient Option -->
-              <div class="xp-checkbox-row">
-                <input type="checkbox" id="check-gradient">
-                <label for="check-gradient">Use Color Gradient</label>
-              </div>
-
-              <div id="gradient-options" style="display: none; margin-top: 6px; padding-left: 12px; border-left: 2px solid #7F9DB9;">
-                <div class="xp-form-row">
-                  <label for="gradient-type">Gradient Type:</label>
-                  <select class="xp-select" id="gradient-type">
-                    <option value="linear" selected>Linear</option>
-                    <option value="radial">Radial</option>
-                  </select>
-                </div>
-                <div class="xp-form-row">
-                  <label for="color-gradient">Gradient Color:</label>
-                  <div class="xp-color-picker-wrap">
-                    <input type="color" class="xp-color-input" id="color-gradient" value="#3593ff">
-                    <input type="text" class="xp-input xp-color-hex" id="hex-gradient" value="#3593FF">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Background Color -->
-            <div class="xp-groupbox">
-              <legend>Background Color</legend>
-              <div class="xp-form-row">
-                <label for="color-bg">Background:</label>
-                <div class="xp-color-picker-wrap">
-                  <input type="color" class="xp-color-input" id="color-bg" value="#ffffff">
-                  <input type="text" class="xp-input xp-color-hex" id="hex-bg" value="#FFFFFF">
-                  <div class="xp-swatches">
-                    <div class="xp-swatch" style="background: #ffffff;" title="Pure White" data-color="#ffffff"></div>
-                    <div class="xp-swatch" style="background: #ECE9D8;" title="XP Window Beige" data-color="#ECE9D8"></div>
-                    <div class="xp-swatch" style="background: #F8FAFC;" title="Off-White Ice" data-color="#F8FAFC"></div>
-                    <div class="xp-swatch" style="background: #FEF3C7;" title="Warm Cream" data-color="#FEF3C7"></div>
-                    <div class="xp-swatch" style="background: #1E293B;" title="Dark Slate" data-color="#1E293B"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="xp-checkbox-row">
-                <input type="checkbox" id="check-bg-transparent">
-                <label for="check-bg-transparent">Transparent Background (PNG/SVG only)</label>
-              </div>
-            </div>
-
-            <!-- Dot & Corner Styling -->
-            <div class="xp-groupbox">
-              <legend>Module & Corner Shapes</legend>
-              <div class="xp-form-row">
-                <label for="select-dots-style">Module Pattern:</label>
-                <select class="xp-select" id="select-dots-style">
-                  <option value="square" selected>Square (Standard)</option>
-                  <option value="rounded">Rounded</option>
-                  <option value="extra-rounded">Extra Rounded</option>
-                  <option value="dots">Dots / Circles</option>
-                  <option value="classy">Classy Squares</option>
-                </select>
-              </div>
-
-              <div class="xp-form-row">
-                <label for="select-corner-square">Corner Eye Frame:</label>
-                <select class="xp-select" id="select-corner-square">
-                  <option value="square" selected>Square</option>
-                  <option value="extra-rounded">Rounded</option>
-                  <option value="dot">Circular Dot</option>
-                </select>
-              </div>
-
-              <div class="xp-form-row">
-                <label for="select-corner-dot">Corner Eye Ball:</label>
-                <select class="xp-select" id="select-corner-dot">
-                  <option value="square" selected>Square</option>
-                  <option value="dot">Circular Dot</option>
-                </select>
               </div>
             </div>
           </div>
 
-          <!-- Tab 3: Center Logo -->
-          <div class="xp-tab-pane" id="tab-logo">
-            <div class="xp-groupbox">
-              <legend>Logo Image Selection</legend>
-              <div class="xp-form-row">
-                <input type="file" id="file-logo" accept="image/*" style="display: none;">
-                <button class="xp-button primary" id="btn-browse-logo">📁 Browse Image...</button>
-                <button class="xp-button" id="btn-clear-logo" style="margin-left: 6px;">✕ Remove Logo</button>
-              </div>
-
-              <!-- Retro XP Preset Logos -->
-              <div style="margin-top: 8px;">
-                <div style="margin-bottom: 4px; font-weight: bold; color: #003399;">Quick Sample Logos:</div>
-                <div class="xp-pill-group">
-                  <button class="xp-pill" data-sample="assets/icons/winxp_logo.svg">Classic OS Flag</button>
-                  <button class="xp-pill" data-sample="assets/icons/ie.svg">Web Browser</button>
-                  <button class="xp-pill" data-sample="assets/icons/msn.svg">Retro Messenger</button>
-                  <button class="xp-pill" data-sample="assets/icons/wifi.svg">Wi-Fi Symbol</button>
-                  <button class="xp-pill" data-sample="assets/icons/github.svg">GitHub</button>
-                  <button class="xp-pill" data-sample="assets/voyager.png">Voyager Spacecraft</button>
+          <!-- Background Color -->
+          <div class="xp-groupbox">
+            <legend>Background Color</legend>
+            <div class="xp-form-row">
+              <label for="color-bg">Background:</label>
+              <div class="xp-color-picker-wrap">
+                <input type="color" class="xp-color-input" id="color-bg" value="#ffffff">
+                <input type="text" class="xp-input xp-color-hex" id="hex-bg" value="#FFFFFF">
+                <div class="xp-swatches">
+                  <div class="xp-swatch" style="background: #ffffff;" title="Pure White" data-color="#ffffff"></div>
+                  <div class="xp-swatch" style="background: #ECE9D8;" title="XP Window Beige" data-color="#ECE9D8"></div>
+                  <div class="xp-swatch" style="background: #F8FAFC;" title="Off-White Ice" data-color="#F8FAFC"></div>
+                  <div class="xp-swatch" style="background: #FEF3C7;" title="Warm Cream" data-color="#FEF3C7"></div>
+                  <div class="xp-swatch" style="background: #1E293B;" title="Dark Slate" data-color="#1E293B"></div>
                 </div>
-              </div>
-
-              <div id="logo-preview-badge" style="display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 4px 8px; background: #ffffff; border: 1px inset #7F9DB9;">
-                <img id="logo-thumb" src="assets/icons/winxp_logo.svg" style="width: 28px; height: 28px; object-fit: contain;">
-                <span id="logo-filename" style="font-size: 11px; color: #333333;">Default: winxp_logo.svg</span>
               </div>
             </div>
-
-            <!-- Logo Dimensions & Margin -->
-            <div class="xp-groupbox">
-              <legend>Logo Sizing & Padding</legend>
-              <div class="xp-form-row">
-                <label for="slider-logo-scale">Logo Scale:</label>
-                <div class="xp-slider-wrap">
-                  <input type="range" class="xp-slider" id="slider-logo-scale" min="8" max="32" value="20" step="1">
-                  <span class="xp-slider-val" id="val-logo-scale">20%</span>
-                </div>
-              </div>
-
-              <div class="xp-form-row">
-                <label for="slider-logo-margin">Margin / Gap:</label>
-                <div class="xp-slider-wrap">
-                  <input type="range" class="xp-slider" id="slider-logo-margin" min="0" max="30" value="8" step="1">
-                  <span class="xp-slider-val" id="val-logo-margin">8 px</span>
-                </div>
-              </div>
-
-              <div class="xp-checkbox-row">
-                <input type="checkbox" id="check-hide-dots" checked>
-                <label for="check-hide-dots">Clear QR modules behind logo (Deliberate gap)</label>
-              </div>
+            <div class="xp-checkbox-row">
+              <input type="checkbox" id="check-bg-transparent">
+              <label for="check-bg-transparent">Transparent Background (PNG / SVG only)</label>
             </div>
           </div>
 
-          <!-- Tab 4: Settings -->
-          <div class="xp-tab-pane" id="tab-settings">
-            <div class="xp-groupbox">
-              <legend>QR Engine Parameters</legend>
-              <div class="xp-form-row">
-                <label for="select-ec-level">Error Correction:</label>
-                <select class="xp-select" id="select-ec-level">
-                  <option value="L">L - Low (7% recovery)</option>
-                  <option value="M">M - Medium (15% recovery)</option>
-                  <option value="Q">Q - Quartile (25% recovery)</option>
-                  <option value="H" selected>H - High (30% recovery - Recommended)</option>
-                </select>
-              </div>
-              <div style="color: #666666; font-size: 10px; margin-bottom: 8px;">
-                * Level H ensures high readability when a logo covers the center of the QR code.
-              </div>
-
-              <div class="xp-form-row">
-                <label for="slider-resolution">Output Size:</label>
-                <div class="xp-slider-wrap">
-                  <input type="range" class="xp-slider" id="slider-resolution" min="256" max="2048" value="512" step="128">
-                  <span class="xp-slider-val" id="val-resolution">512 px</span>
-                </div>
-              </div>
-
-              <div class="xp-form-row">
-                <label for="slider-quiet-zone">Quiet Zone (Margin):</label>
-                <div class="xp-slider-wrap">
-                  <input type="range" class="xp-slider" id="slider-quiet-zone" min="0" max="8" value="4" step="1">
-                  <span class="xp-slider-val" id="val-quiet-zone">4 mod</span>
-                </div>
-              </div>
+          <!-- Dot & Corner Styling -->
+          <div class="xp-groupbox">
+            <legend>Module & Corner Shapes</legend>
+            <div class="xp-form-row">
+              <label for="select-dots-style">Module Pattern:</label>
+              <select class="xp-select" id="select-dots-style">
+                <option value="square" selected>Square (Standard)</option>
+                <option value="rounded">Rounded</option>
+                <option value="extra-rounded">Extra Rounded</option>
+                <option value="dots">Dots / Circles</option>
+                <option value="classy">Classy Squares</option>
+              </select>
             </div>
 
-            <div class="xp-groupbox">
-              <legend>Preferences</legend>
-              <div class="xp-checkbox-row">
-                <input type="checkbox" id="check-auto-scan" checked>
-                <label for="check-auto-scan">Real-time Scan Verification (jsQR engine)</label>
-              </div>
-              <div class="xp-checkbox-row">
-                <input type="checkbox" id="check-audio-fx" checked>
-                <label for="check-audio-fx">Enable Windows XP Sound Effects</label>
-              </div>
+            <div class="xp-form-row">
+              <label for="select-corner-square">Corner Frame:</label>
+              <select class="xp-select" id="select-corner-square">
+                <option value="square" selected>Square</option>
+                <option value="extra-rounded">Rounded</option>
+                <option value="dot">Circular Dot</option>
+              </select>
+            </div>
+
+            <div class="xp-form-row">
+              <label for="select-corner-dot">Corner Dot:</label>
+              <select class="xp-select" id="select-corner-dot">
+                <option value="square" selected>Square</option>
+                <option value="dot">Circular Dot</option>
+              </select>
             </div>
           </div>
         </div>
 
-        <!-- Right Panel: Live Preview & Action Buttons -->
-        <div class="xp-right-panel">
-          <!-- Live Preview Canvas Box -->
-          <div class="xp-preview-box" id="preview-box">
-            <div id="qr-canvas-container"></div>
+        <!-- Tab 3: Center Logo -->
+        <div class="xp-tab-pane" id="tab-logo">
+          <div class="xp-groupbox">
+            <legend>Center Logo Settings</legend>
+            <input type="file" id="file-logo" accept="image/*" style="display: none;">
+            
+            <!-- Current Logo Badge -->
+            <div id="logo-preview-badge" style="display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: #ffffff; border: 1px inset #7F9DB9; margin-bottom: 8px;">
+              <img id="logo-thumb" src="assets/voyager.png" style="width: 32px; height: 32px; object-fit: contain; border: 1px solid #D0D0BF;">
+              <div style="flex: 1;">
+                <div id="logo-filename" style="font-weight: bold; color: #003399; font-size: 11px;">voyager.png (Default)</div>
+                <div style="font-size: 10px; color: #666666;">Centered inside QR code</div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button class="xp-button primary" id="btn-browse-logo">📁 Choose Custom Logo...</button>
+              <button class="xp-button" id="btn-reset-default-logo">🔄 Reset to Voyager Logo</button>
+              <button class="xp-button" id="btn-clear-logo">✕ Remove Logo</button>
+            </div>
           </div>
 
-          <!-- Scan Verification Status Badge -->
-          <div class="xp-scan-badge" id="scan-badge">
-            <span>✅</span>
-            <span id="scan-status-text">Scan Test: Verified & Readable</span>
+          <!-- Logo Dimensions & Margin -->
+          <div class="xp-groupbox">
+            <legend>Logo Size & Gap Padding</legend>
+            <div class="xp-form-row">
+              <label for="slider-logo-scale">Logo Scale:</label>
+              <div class="xp-slider-wrap">
+                <input type="range" class="xp-slider" id="slider-logo-scale" min="8" max="32" value="20" step="1">
+                <span class="xp-slider-val" id="val-logo-scale">20%</span>
+              </div>
+            </div>
+
+            <div class="xp-form-row">
+              <label for="slider-logo-margin">Padding Gap:</label>
+              <div class="xp-slider-wrap">
+                <input type="range" class="xp-slider" id="slider-logo-margin" min="0" max="30" value="8" step="1">
+                <span class="xp-slider-val" id="val-logo-margin">8 px</span>
+              </div>
+            </div>
+
+            <div class="xp-checkbox-row">
+              <input type="checkbox" id="check-hide-dots" checked>
+              <label for="check-hide-dots">Deliberate gap (clear QR modules behind logo)</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Settings -->
+        <div class="xp-tab-pane" id="tab-settings">
+          <div class="xp-groupbox">
+            <legend>QR Engine Parameters</legend>
+            <div class="xp-form-row">
+              <label for="select-ec-level">Error Correction:</label>
+              <select class="xp-select" id="select-ec-level">
+                <option value="L">L - Low (7% recovery)</option>
+                <option value="M">M - Medium (15% recovery)</option>
+                <option value="Q">Q - Quartile (25% recovery)</option>
+                <option value="H" selected>H - High (30% recovery - Recommended)</option>
+              </select>
+            </div>
+            <div style="color: #666666; font-size: 10px; margin-bottom: 8px;">
+              * Level H ensures high readability when a logo covers the center of the QR code.
+            </div>
+
+            <div class="xp-form-row">
+              <label for="slider-resolution">Output Resolution:</label>
+              <div class="xp-slider-wrap">
+                <input type="range" class="xp-slider" id="slider-resolution" min="256" max="2048" value="512" step="128">
+                <span class="xp-slider-val" id="val-resolution">512 px</span>
+              </div>
+            </div>
+
+            <div class="xp-form-row">
+              <label for="slider-quiet-zone">Quiet Zone (Margin):</label>
+              <div class="xp-slider-wrap">
+                <input type="range" class="xp-slider" id="slider-quiet-zone" min="0" max="8" value="4" step="1">
+                <span class="xp-slider-val" id="val-quiet-zone">4 mod</span>
+              </div>
+            </div>
           </div>
 
-          <!-- Decoded Text Preview Box -->
-          <div style="background: #ffffff; border: 1px inset #7F9DB9; padding: 4px 6px; font-size: 10px; color: #444444; max-height: 38px; overflow-y: auto;" id="payload-preview">
-            Encoded: https://github.com/rxoaman/qr-generator.git
-          </div>
-
-          <!-- Primary Actions -->
-          <div class="xp-action-grid">
-            <button class="xp-button primary" id="btn-action-png" style="height: 34px; font-size: 12px;">
-              💾 <strong>Save PNG</strong>
-            </button>
-            <button class="xp-button" id="btn-action-svg" style="height: 34px; font-size: 12px;">
-              📐 <strong>Save SVG</strong>
-            </button>
-            <button class="xp-button" id="btn-action-jpeg" style="height: 30px;">
-              🖼️ Save JPEG
-            </button>
-            <button class="xp-button" id="btn-action-copy" style="height: 30px;">
-              📋 Copy Image
-            </button>
+          <div class="xp-groupbox">
+            <legend>Preferences</legend>
+            <div class="xp-checkbox-row">
+              <input type="checkbox" id="check-auto-scan" checked>
+              <label for="check-auto-scan">Real-time Scan Verification (jsQR engine)</label>
+            </div>
+            <div class="xp-checkbox-row">
+              <input type="checkbox" id="check-audio-fx" checked>
+              <label for="check-audio-fx">Enable Windows XP Sound Effects</label>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Windows XP Status Bar -->
-      <div class="xp-statusbar">
-        <div class="xp-status-pane" id="status-msg">Ready</div>
-        <div class="xp-status-pane" id="status-dim">512 × 512 px</div>
-        <div class="xp-status-pane" id="status-ec">Level H</div>
-        <div class="xp-status-pane" id="status-scan">Scan: Pass</div>
-      </div>
-    </div>
-  </div>
+      <!-- Right Panel: Live Preview & Action Buttons -->
+      <div class="xp-right-panel">
+        <!-- Live Preview Canvas Box -->
+        <div class="xp-preview-box" id="preview-box">
+          <div id="qr-canvas-container"></div>
+        </div>
 
-  <!-- Windows XP Taskbar -->
-  <div id="xp-taskbar">
-    <div class="xp-start-btn" id="start-btn">
-      <img src="assets/icons/winxp_logo.svg" alt="XP" style="width: 18px; height: 18px;">
-      <span>start</span>
-    </div>
-    <div class="xp-taskbar-tasks">
-      <div class="xp-task-btn active" id="taskbar-app-btn">
-        <img src="assets/icons/winxp_logo.svg" alt="app" style="width: 14px; height: 14px;">
-        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">QR Code Generator</span>
+        <!-- Scan Verification Status Badge -->
+        <div class="xp-scan-badge" id="scan-badge">
+          <span>✅</span>
+          <span id="scan-status-text">Scan Test: Verified & Readable</span>
+        </div>
+
+        <!-- Decoded Text Preview Box -->
+        <div style="background: #ffffff; border: 1px inset #7F9DB9; padding: 4px 6px; font-size: 10px; color: #444444; max-height: 38px; overflow-y: auto;" id="payload-preview">
+          Encoded: https://github.com/rxoaman/qr-generator.git
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="xp-action-grid">
+          <button class="xp-button primary" id="btn-action-png" style="height: 34px; font-size: 12px;">
+            💾 <strong>Save PNG</strong>
+          </button>
+          <button class="xp-button" id="btn-action-svg" style="height: 34px; font-size: 12px;">
+            📐 <strong>Save SVG</strong>
+          </button>
+          <button class="xp-button" id="btn-action-jpeg" style="height: 30px;">
+            🖼️ Save JPEG
+          </button>
+          <button class="xp-button" id="btn-action-copy" style="height: 30px;">
+            📋 Copy Image
+          </button>
+        </div>
       </div>
     </div>
-    <div class="xp-tray">
-      <span id="tray-sound-icon" title="Sound: Enabled" style="cursor: pointer;">🔊</span>
-      <span id="tray-time">12:00 PM</span>
+
+    <!-- Windows XP Status Bar -->
+    <div class="xp-statusbar">
+      <div class="xp-status-pane" id="status-msg">Ready</div>
+      <div class="xp-status-pane" id="status-dim">512 × 512 px</div>
+      <div class="xp-status-pane" id="status-ec">Level H</div>
+      <div class="xp-status-pane" id="status-scan">Logo: voyager.png</div>
     </div>
   </div>
 
@@ -531,21 +472,20 @@
     <div class="xp-dialog">
       <div class="xp-titlebar">
         <div class="xp-titlebar-title">
-          <img src="assets/icons/winxp_logo.svg" alt="icon">
-          <span>About Windows XP QR Generator</span>
+          <img src="assets/app_icon.png" alt="icon">
+          <span>About QR Code Generator</span>
         </div>
         <div class="xp-titlebar-controls">
           <button class="xp-btn-ctrl xp-btn-close" id="btn-close-about">✕</button>
         </div>
       </div>
       <div class="xp-dialog-body">
-        <img src="assets/icons/winxp_logo.svg" alt="XP Logo" style="width: 64px; height: 64px; flex-shrink: 0;">
+        <img src="assets/voyager.png" alt="Logo" style="width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; border: 1px solid #919B9C; padding: 2px; background: #fff;">
         <div style="line-height: 1.5; color: #000000;">
-          <div style="font-size: 14px; font-weight: bold; margin-bottom: 4px;">QR Code Generator Professional</div>
-          <div style="font-size: 11px; color: #555555; margin-bottom: 8px;">Version 1.0 (Retro XP Edition)</div>
-          <p style="margin-bottom: 8px;">A customizable QR code generator with center logo embedding, custom colors, gradients, dot styling, and instant scan verification.</p>
+          <div style="font-size: 13px; font-weight: bold; margin-bottom: 4px;">QR Code Generator Professional</div>
+          <div style="font-size: 11px; color: #555555; margin-bottom: 8px;">Version 1.0 (Windows XP Luna Edition)</div>
+          <p style="margin-bottom: 8px;">Customizable QR code generator with centered logo embedding (default: voyager.png), color gradients, custom module dots, and real-time scan verification.</p>
           <p style="margin-bottom: 4px;"><strong>Repository:</strong> <a href="https://github.com/rxoaman/qr-generator.git" target="_blank" style="color: #0055ea;">https://github.com/rxoaman/qr-generator.git</a></p>
-          <p style="color: #666666;">Crafted with nostalgic early-2000s Luna-style desktop UI/UX.</p>
         </div>
       </div>
       <div class="xp-dialog-footer">

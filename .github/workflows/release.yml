@@ -19,8 +19,10 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: gradle
-      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v3
+      - name: Accept Android SDK Licenses
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
       - name: Sync Web Assets
         run: |
           mkdir -p android/app/src/main/assets
@@ -29,7 +31,7 @@ jobs:
         run: |
           chmod +x android/gradlew
           cd android
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
       - name: Stage APK
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk ../QR-Generator-WinXP.apk

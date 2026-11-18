@@ -1,10 +1,9 @@
 /* ==========================================================================
-   Windows XP Luna Theme Stylesheet
-   Faithful recreation of the iconic Windows XP Blue (Luna) visual style
+   Windows XP Luna Theme Stylesheet - Application UI
+   Faithful recreation of the iconic Windows XP Blue (Luna) desktop application
    ========================================================================== */
 
 :root {
-  --xp-desktop-bg: #004e98;
   --xp-window-bg: #ECE9D8;
   --xp-window-border: #0055ea;
   --xp-titlebar-blue-top: #0058ee;
@@ -27,111 +26,31 @@
   -webkit-font-smoothing: antialiased;
 }
 
-body {
-  background-color: var(--xp-desktop-bg);
-  background-image: url('../assets/retro_hills.svg');
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  height: 100vh;
-  width: 100vw;
+html, body {
+  height: 100%;
+  width: 100%;
   overflow: hidden;
+  background-color: var(--xp-window-bg);
   user-select: none;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Desktop layout container */
-#xp-desktop {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
-  padding: 10px;
-}
-
-/* Desktop Icons */
-.desktop-icons {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  z-index: 1;
-}
-
-.desktop-icon {
-  width: 72px;
-  text-align: center;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 4px;
-  border-radius: 2px;
-}
-
-.desktop-icon img, .desktop-icon svg {
-  width: 36px;
-  height: 36px;
-  filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.6));
-}
-
-.desktop-icon span {
-  color: #ffffff;
-  text-shadow: 1px 1px 2px #000000, 0 0 4px #000000;
-  margin-top: 4px;
-  font-size: 11px;
-  line-height: 1.2;
-}
-
-.desktop-icon:hover {
-  background-color: rgba(49, 106, 197, 0.4);
-}
-
-.desktop-icon.selected {
-  background-color: rgba(49, 106, 197, 0.7);
-  outline: 1px dotted #ffffff;
 }
 
 /* ==========================================================================
-   Main Windows XP Window
+   Main Application Container (fills screen / window)
    ========================================================================== */
 
-.xp-window {
-  position: absolute;
-  top: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 960px;
-  max-width: 96vw;
-  height: calc(100vh - 80px);
-  max-height: 800px;
-  background: var(--xp-window-bg);
-  border-radius: 8px 8px 0 0;
-  box-shadow: 2px 5px 16px rgba(0, 0, 0, 0.45);
-  border: 3px solid #0055ea;
-  border-bottom: 3px solid #0055ea;
+#app-container {
+  height: 100vh;
+  width: 100vw;
   display: flex;
   flex-direction: column;
-  z-index: 10;
+  background: var(--xp-window-bg);
   overflow: hidden;
-}
-
-.xp-window.maximized {
-  top: 0 !important;
-  left: 0 !important;
-  transform: none !important;
-  width: 100vw !important;
-  max-width: 100vw !important;
-  height: calc(100vh - 30px) !important;
-  max-height: calc(100vh - 30px) !important;
-  border-radius: 0;
 }
 
 /* Window Titlebar */
 .xp-titlebar {
   height: 30px;
+  flex-shrink: 0;
   background: linear-gradient(to bottom, 
     #0058ee 0%, 
     #3593ff 4%, 
@@ -148,19 +67,18 @@ body {
     #0060ff 83%, 
     #0053eb 95%, 
     #003bbb 100%);
-  border-radius: 5px 5px 0 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 5px 0 8px;
-  cursor: move;
+  padding: 0 6px 0 8px;
   user-select: none;
+  border-bottom: 1px solid #002d96;
 }
 
 .xp-titlebar-title {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: #ffffff;
   font-weight: bold;
   font-size: 12px;
@@ -168,9 +86,10 @@ body {
   text-shadow: 1px 1px 2px #001f5c;
 }
 
-.xp-titlebar-title img, .xp-titlebar-title svg {
+.xp-titlebar-title img {
   width: 16px;
   height: 16px;
+  border-radius: 2px;
 }
 
 /* Window Controls (Minimize, Maximize, Close) */
@@ -223,6 +142,7 @@ body {
 .xp-menubar {
   background: #ECE9D8;
   height: 22px;
+  flex-shrink: 0;
   border-bottom: 1px solid #D0D0BF;
   display: flex;
   align-items: center;
@@ -231,10 +151,11 @@ body {
 }
 
 .xp-menu-item {
-  padding: 3px 7px;
+  padding: 3px 8px;
   cursor: pointer;
   border-radius: 2px;
   position: relative;
+  color: #000000;
 }
 
 .xp-menu-item:hover, .xp-menu-item.active {
@@ -250,10 +171,10 @@ body {
   left: 0;
   background: #ffffff;
   border: 1px solid #002d96;
-  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
-  min-width: 170px;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.35);
+  min-width: 180px;
   padding: 2px;
-  z-index: 100;
+  z-index: 1000;
 }
 
 .xp-dropdown-menu.show {
@@ -261,7 +182,7 @@ body {
 }
 
 .xp-dropdown-item {
-  padding: 4px 18px 4px 10px;
+  padding: 5px 18px 5px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -287,17 +208,18 @@ body {
 .xp-toolbar {
   background: linear-gradient(to bottom, #FCFBF7 0%, #ECE9D8 100%);
   border-bottom: 1px solid #D0D0BF;
-  padding: 3px 6px;
+  padding: 4px 6px;
   display: flex;
   align-items: center;
   gap: 4px;
+  flex-shrink: 0;
 }
 
 .xp-tool-btn {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 6px;
+  gap: 5px;
+  padding: 3px 7px;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 3px;
@@ -325,13 +247,13 @@ body {
 }
 
 /* ==========================================================================
-   Window Body & Main Workspace
+   Main Application Body (Left Controls & Right Preview)
    ========================================================================== */
 
 .xp-window-content {
   flex: 1;
   background: #ECE9D8;
-  padding: 8px 10px 4px 10px;
+  padding: 10px;
   display: flex;
   gap: 12px;
   overflow: hidden;
@@ -347,7 +269,7 @@ body {
 
 /* Right panel (Preview & Actions) */
 .xp-right-panel {
-  flex: 0.95;
+  flex: 0.85;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -363,10 +285,11 @@ body {
   padding-left: 4px;
   margin-bottom: -1px;
   z-index: 2;
+  flex-shrink: 0;
 }
 
 .xp-tab-btn {
-  padding: 4px 12px 3px 12px;
+  padding: 5px 14px 4px 14px;
   background: linear-gradient(to bottom, #FAFAFA 0%, #ECE9D8 100%);
   border: 1px solid #919B9C;
   border-bottom: none;
@@ -381,8 +304,8 @@ body {
   background: #ECE9D8;
   border-color: #919B9C;
   border-top: 2px solid #E68B2C;
-  padding-top: 3px;
-  padding-bottom: 4px;
+  padding-top: 4px;
+  padding-bottom: 5px;
   font-weight: bold;
   color: #000000;
 }
@@ -428,7 +351,7 @@ body {
   padding: 10px 12px;
   margin-bottom: 8px;
   position: relative;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .xp-groupbox legend {
@@ -447,7 +370,7 @@ body {
 }
 
 .xp-form-row label {
-  width: 100px;
+  width: 105px;
   flex-shrink: 0;
   color: #000000;
 }
@@ -455,7 +378,7 @@ body {
 .xp-input, .xp-select, .xp-textarea {
   background: #ffffff;
   border: 2px inset var(--xp-input-border);
-  padding: 3px 5px;
+  padding: 4px 6px;
   font-size: 11px;
   outline: none;
   border-radius: 0;
@@ -468,7 +391,7 @@ body {
 
 .xp-textarea {
   resize: vertical;
-  min-height: 50px;
+  min-height: 55px;
 }
 
 /* Color pickers */
@@ -535,7 +458,7 @@ body {
 }
 
 .xp-slider-val {
-  min-width: 38px;
+  min-width: 40px;
   font-weight: bold;
   text-align: right;
 }
@@ -591,7 +514,7 @@ body {
 }
 
 .xp-pill {
-  padding: 3px 8px;
+  padding: 3px 9px;
   background: #F4F3EE;
   border: 1px solid #7F9DB9;
   cursor: pointer;
@@ -648,7 +571,7 @@ body {
 
 #qr-canvas-container canvas, #qr-canvas-container svg {
   max-width: 100%;
-  max-height: 270px;
+  max-height: 280px;
   object-fit: contain;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
@@ -657,7 +580,7 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 8px;
+  padding: 5px 8px;
   background: #E8F5E9;
   border: 1px solid #81C784;
   border-radius: 2px;
@@ -690,6 +613,7 @@ body {
   align-items: center;
   padding: 2px 4px;
   gap: 4px;
+  flex-shrink: 0;
 }
 
 .xp-status-pane {
@@ -708,84 +632,6 @@ body {
 }
 
 /* ==========================================================================
-   Windows XP Taskbar
-   ========================================================================== */
-
-#xp-taskbar {
-  height: 30px;
-  background: linear-gradient(to bottom, #1f2f86 0%, #3167ce 3%, #2456c1 12%, #1e4ebb 49%, #1b45ab 50%, #173ea5 100%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid #0055ea;
-  z-index: 999;
-}
-
-.xp-start-btn {
-  height: 30px;
-  padding: 0 14px 0 6px;
-  background: linear-gradient(to bottom, #398327 0%, #469b2d 20%, #3a8527 50%, #2f731f 100%);
-  border-radius: 0 8px 8px 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  box-shadow: inset 1px 1px 1px #a4f38a, 2px 0 4px rgba(0,0,0,0.3);
-}
-
-.xp-start-btn:hover {
-  background: linear-gradient(to bottom, #449930 0%, #52b135 20%, #469e30 50%, #368524 100%);
-}
-
-.xp-start-btn span {
-  color: #ffffff;
-  font-style: italic;
-  font-weight: 900;
-  font-size: 14px;
-  text-shadow: 1px 1px 1px #0f3d04;
-}
-
-.xp-taskbar-tasks {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  padding: 0 6px;
-  gap: 4px;
-}
-
-.xp-task-btn {
-  height: 24px;
-  width: 180px;
-  background: linear-gradient(to bottom, #2b5bc7 0%, #386fe3 40%, #1e4ebb 50%, #1b45ab 100%);
-  border: 1px solid #0d2875;
-  border-radius: 2px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 6px;
-  color: #ffffff;
-  cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
-}
-
-.xp-task-btn.active {
-  background: linear-gradient(to bottom, #19388a 0%, #1e45aa 40%, #173685 50%, #132d70 100%);
-  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.6);
-}
-
-.xp-tray {
-  height: 30px;
-  background: linear-gradient(to bottom, #0f86e8 0%, #0c72c8 10%, #0959a0 100%);
-  border-left: 1px solid #134685;
-  display: flex;
-  align-items: center;
-  padding: 0 10px;
-  gap: 8px;
-  color: #ffffff;
-  font-size: 11px;
-}
-
-/* ==========================================================================
    XP Modal Dialog (About / Help)
    ========================================================================== */
 
@@ -796,8 +642,8 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 1000;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 10000;
   align-items: center;
   justify-content: center;
 }
@@ -827,29 +673,11 @@ body {
   background: #ECE9D8;
 }
 
-/* Responsive adjustments for mobile WebView */
+/* ==========================================================================
+   Mobile / Responsive Adjustments
+   ========================================================================== */
+
 @media (max-width: 768px) {
-  body {
-    background-image: none;
-    background-color: var(--xp-window-bg);
-  }
-  #xp-desktop {
-    padding: 0;
-  }
-  .desktop-icons {
-    display: none;
-  }
-  .xp-window {
-    top: 0 !important;
-    left: 0 !important;
-    transform: none !important;
-    width: 100vw !important;
-    max-width: 100vw !important;
-    height: calc(100vh - 30px) !important;
-    max-height: calc(100vh - 30px) !important;
-    border: none;
-    border-radius: 0;
-  }
   .xp-window-content {
     flex-direction: column;
     overflow-y: auto;
@@ -857,5 +685,8 @@ body {
   .xp-left-panel, .xp-right-panel {
     flex: none;
     width: 100%;
+  }
+  .xp-preview-box {
+    min-height: 240px;
   }
 }
