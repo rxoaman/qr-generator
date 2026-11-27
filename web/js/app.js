@@ -1,7 +1,8 @@
 /**
  * Windows XP QR Code Generator - Main Controller
  * Fully client-side, offline-capable, customizable QR generator
- * Default Logo: voyager.png (Base64 Data URI for 100% Android WebView compatibility)
+ * Default Logo: voyager.png
+ * Native saving support for Android Gallery & Windows PC Save As Dialog
  */
 
 (function () {
@@ -81,7 +82,7 @@
     }
   };
 
-  // Base64 Data URI ensures instant synchronous rendering on Android WebView with no file-protocol restrictions
+  // Base64 Data URI ensures instant synchronous rendering on Android WebView
   const DEFAULT_LOGO = window.VOYAGER_LOGO_DATA_URI || 'assets/voyager.png';
 
   // --- App State ---
@@ -110,6 +111,27 @@
 
   let qrCodeInstance = null;
   let renderDebounceTimer = null;
+
+  // --- Notification Modal Helper ---
+  function showSaveNotification(title, message, path) {
+    const modal = document.getElementById('save-notify-modal');
+    if (!modal) return;
+    document.getElementById('save-notify-title').textContent = title;
+    document.getElementById('save-notify-msg').textContent = message;
+    document.getElementById('save-notify-path').textContent = path;
+    modal.classList.add('show');
+    AudioEngine.playTada();
+  }
+
+  // Global callback for Android native bridge
+  window.onQRFileSaved = function (filename, location) {
+    document.getElementById('status-msg').textContent = `Saved: ${filename}`;
+    showSaveNotification(
+      'Saved to Android Gallery!',
+      'Your QR Code was successfully saved to your phone Photos / Gallery:',
+      location
+    );
+  };
 
   // --- Helper: Build Payload String ---
   function getPayloadData() {
@@ -213,7 +235,7 @@
     };
   }
 
-  // --- Render QR Code with smooth live update ---
+  // --- Render QR Code ---
   function updateQRCode() {
     const startTime = performance.now();
     const container = document.getElementById('qr-canvas-container');
@@ -229,7 +251,6 @@
       qrCodeInstance.update(opts);
     }
 
-    // Schedule scan verification after canvas draw completes
     setTimeout(() => {
       const elapsed = Math.round(performance.now() - startTime);
       document.getElementById('status-msg').textContent = `Rendered in ${elapsed}ms`;
@@ -290,35 +311,94 @@
     }
   }
 
-  // --- Download & Copy Actions ---
-  function savePNG() {
+  // --- Unified Multiplatform Save Handler ---
+  async function performSave(extension) {
     AudioEngine.playClick();
     if (!qrCodeInstance) return;
-    qrCodeInstance.download({
-      name: `qr-code-${Date.now()}`,
-      extension: 'png'
-    });
-    AudioEngine.playTada();
+
+    const ext = extension.toLowerCase();
+    const mime = ext === 'svg' ? 'image/svg+xml' : (ext === 'jpeg' || ext === 'jpg') ? 'image/jpeg' : 'image/png';
+    const filename = `qr-code-${Date.now()}.${ext === 'jpeg' ? 'jpg' : ext}`;
+
+    let dataUri = '';
+    const canvas = document.querySelector('#qr-canvas-container canvas');
+
+    if (ext === 'svg') {
+      try {
+        const rawBlob = await qrCodeInstance.getRawData('svg');
+        const text = await rawBlob.text();
+        dataUri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(text)}`;
+      } catch (e) {
+        dataUri = canvas ? canvas.toDataURL('image/png') : '';
+      }
+    } else {
+      if (canvas) {
+        dataUri = canvas.toDataURL(mime, 0.95);
+      } else {
+        const rawBlob = await qrCodeInstance.getRawData(ext);
+        dataUri = await new Promise((res) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.readAsDataURL(rawBlob);
+        });
+      }
+    }
+
+    // 1. Check if running inside Android APK
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveQRCode === 'function') {
+      window.AndroidBridge.saveQRCode(filename, dataUri, mime);
+      return;
+    }
+
+    // 2. Check if running inside PC Standalone Desktop App (pywebview)
+    if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.save_qr_file === 'function') {
+      try {
+        const res = await window.pywebview.api.save_qr_file(filename, dataUri);
+        if (res && res.success) {
+          document.getElementById('status-msg').textContent = `Saved: ${filename}`;
+          showSaveNotification(
+            'Saved on PC Successfully!',
+            'Your QR Code was saved to:',
+            res.path
+          );
+        }
+        return;
+      } catch (err) {
+        console.error('pywebview save failed:', err);
+      }
+    }
+
+    // 3. Fallback for Web Browser: standard <a> download + informative XP popup
+    try {
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = dataUri;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      document.getElementById('status-msg').textContent = `Downloaded: ${filename}`;
+      showSaveNotification(
+        'Downloaded to Downloads Folder',
+        'Your QR Code has been downloaded to your computer Downloads folder as:',
+        filename
+      );
+    } catch (e) {
+      alert(`Could not save file: ${e.message}`);
+    }
+  }
+
+  // --- Download & Copy Actions ---
+  function savePNG() {
+    performSave('png');
   }
 
   function saveSVG() {
-    AudioEngine.playClick();
-    if (!qrCodeInstance) return;
-    qrCodeInstance.download({
-      name: `qr-code-${Date.now()}`,
-      extension: 'svg'
-    });
-    AudioEngine.playTada();
+    performSave('svg');
   }
 
   function saveJPEG() {
-    AudioEngine.playClick();
-    if (!qrCodeInstance) return;
-    qrCodeInstance.download({
-      name: `qr-code-${Date.now()}`,
-      extension: 'jpeg'
-    });
-    AudioEngine.playTada();
+    performSave('jpeg');
   }
 
   async function copyImageToClipboard() {
@@ -333,9 +413,13 @@
           const item = new ClipboardItem({ 'image/png': blob });
           await navigator.clipboard.write([item]);
           AudioEngine.playTada();
-          alert('QR Code image successfully copied to Clipboard!');
+          showSaveNotification(
+            'Copied to Clipboard!',
+            'The QR Code image is now copied to your clipboard.',
+            'You can now paste (Ctrl+V) it anywhere!'
+          );
         } catch (err) {
-          alert('Could not copy directly to clipboard. You can save as PNG instead.');
+          alert('Could not copy directly to clipboard. You can click Save PNG instead.');
         }
       });
     } catch (err) {
@@ -743,7 +827,15 @@
     document.getElementById('menu-reset-all').addEventListener('click', resetDefaults);
     document.getElementById('menu-reset-all-file').addEventListener('click', resetDefaults);
 
-    // About Dialog
+    // File Saved Notification Dialog Events
+    const saveNotifyModal = document.getElementById('save-notify-modal');
+    function closeSaveNotify() {
+      if (saveNotifyModal) saveNotifyModal.classList.remove('show');
+    }
+    document.getElementById('btn-close-notify')?.addEventListener('click', closeSaveNotify);
+    document.getElementById('btn-notify-ok')?.addEventListener('click', closeSaveNotify);
+
+    // About Dialog Events
     const aboutModal = document.getElementById('about-modal');
     function openAbout() {
       aboutModal.classList.add('show');

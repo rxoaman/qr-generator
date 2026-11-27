@@ -454,6 +454,27 @@
     </div>
   </div>
 
+  <!-- Windows XP File Saved Notification Dialog -->
+  <div class="xp-modal-overlay" id="save-notify-modal">
+    <div class="xp-dialog" style="width: 440px;">
+      <div class="xp-dialog-header">
+        <span style="font-weight: bold; color: #fff;">File Saved Successfully</span>
+        <button class="xp-btn-ctrl xp-btn-close" id="btn-close-notify">✕</button>
+      </div>
+      <div class="xp-dialog-body" style="align-items: center; gap: 14px;">
+        <img src="assets/icons/floppy.svg" alt="Floppy" style="width: 48px; height: 48px; flex-shrink: 0;">
+        <div style="line-height: 1.5; color: #000000; flex: 1; word-break: break-word;">
+          <div style="font-size: 13px; font-weight: bold; color: #003399; margin-bottom: 4px;" id="save-notify-title">Saved Successfully</div>
+          <div style="font-size: 11px; color: #333333; margin-bottom: 6px;" id="save-notify-msg">Your QR Code has been saved.</div>
+          <div style="font-size: 11px; color: #003399; font-weight: bold; background: #ffffff; border: 1px inset #7F9DB9; padding: 6px 8px; border-radius: 2px;" id="save-notify-path">Location</div>
+        </div>
+      </div>
+      <div class="xp-dialog-footer">
+        <button class="xp-button primary" id="btn-notify-ok" style="width: 80px;">OK</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Windows XP About Modal Dialog -->
   <div class="xp-modal-overlay" id="about-modal">
     <div class="xp-dialog">
